@@ -697,9 +697,9 @@ The address is your feed address with `&content=promotions` on the end, and ther
 
 ### The catch, in plain words
 
-Google can only say **"spend this much"** about a whole basket. Your rule counts one supplier's goods, and leaves delivery out of the total. So a basket that reaches the figure across two suppliers meets Google's condition and does not meet yours.
+Google can only say **"spend this much"** about a whole basket. Your rule counts one supplier's offer items only, at their reduced prices, and leaves delivery out of the total. So a basket that reaches the figure across two suppliers, or with full-price items, or only before the money comes off, meets Google's condition and does not meet yours.
 
-The terms sent with every offer say so - that the total is counted across those products only, and that delivery does not count towards it - and there is a box for anything else you want to add. That is the honest fix available, and it is why this starts switched off: it is your advertisement, so it is your decision.
+The terms sent with every offer say so - that the total is counted across those products only, at their reduced prices, and that delivery does not count towards it - and there is a box for anything else you want to add. That is the honest fix available, and it is why this starts switched off: it is your advertisement, so it is your decision.
 
 Two smaller differences, both in the shopper's favour, so neither needs an apology:
 
