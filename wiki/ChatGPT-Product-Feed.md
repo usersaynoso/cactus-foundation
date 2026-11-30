@@ -50,7 +50,7 @@ Built to [OpenAI's product file specification](https://developers.openai.com/com
 |---|---|
 | `item_id` | The variation's own product id (or the product's, with no variations). Stable. |
 | `group_id`, `listing_has_variations`, `variant_dict` | Variations only: the listing's id, and the chosen options, e.g. `{"Finish":"Oak","Width":"1600mm"}`. |
-| `title` | Listing name plus variation label, cut to 150 characters at a word. |
+| `title` | Listing name plus every option picked, e.g. `Desk - Oak / 1600mm`. OpenAI allows 150 characters: if it runs over, the listing name is shortened and the options stay whole. Products with no variations send their name, cut to 150 characters at a word. |
 | `description` | The product description (falling back to the short description, then the meta description), HTML stripped, cut to 5,000 characters. |
 | `url` | The listing with the variation selected - the same address the sitemap and canonical tag use. |
 | `brand` | The supplier the product is filed under (if **Use each product's supplier as its brand** is on), else **Brand when nothing else says**. |
