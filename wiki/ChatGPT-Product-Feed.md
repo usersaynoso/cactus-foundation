@@ -16,7 +16,7 @@ Module repo: [cactus-foundation-modules/ChatGPT-Product-Feed-for-Shop](https://g
 
 1. Install the module from **Modules**.
 2. Open **Settings > Shop > ChatGPT product feeds**, tick **Serve the product feed**, and save.
-3. Press **Check the feed**. It builds the feed exactly as ChatGPT would get it and lists anything left out, and why.
+3. Press **Check the feed**. It builds the feed exactly as ChatGPT would get it and lists anything left out, and why. Type part of a product's name first to see exactly what that product's rows say.
 4. Pick a format (CSV unless you have been told otherwise), copy the address, and give it to ChatGPT in its merchant tools.
 
 The feed is built fresh from the shop every time it is collected, so prices, stock and photos always match the storefront. **Last collected** on the tab shows when something last downloaded it, how many products it got and what it called itself.
@@ -51,7 +51,7 @@ Built to [OpenAI's product file specification](https://developers.openai.com/com
 | `item_id` | The variation's own product id (or the product's, with no variations). Stable. |
 | `group_id`, `listing_has_variations`, `variant_dict` | Variations only: the listing's id, and the chosen options, e.g. `{"Finish":"Oak","Width":"1600mm"}`. |
 | `title` | Listing name plus every option picked, e.g. `Desk - Oak / 1600mm`. OpenAI allows 150 characters: if it runs over, the listing name is shortened and the options stay whole. Products with no variations send their name, cut to 150 characters at a word. |
-| `description` | The product description (falling back to the short description, then the meta description), HTML stripped. Then each variation's chosen options and any attributes ticked under **Add to each description**. 5,000 characters in all; the shared text is shortened to keep the details. |
+| `description` | For a variation, three things lead, in this order: **This variation:** its chosen options and any attributes ticked under **Add to each description**; **Available options on this product:** every option on the listing with each value someone can actually buy, plus "from" prices where the values differ in price; and the names of any extras and personalisation on offer. Then the product description (falling back to the short description, then the meta description), HTML stripped. 5,000 characters in all; the shop's own text is what gets shortened. See [Why every row lists the whole listing](#why-every-row-lists-the-whole-listing). Products with no variations lead with their ticked attributes. |
 | `color`, `material` | The attributes picked under **Extra product details**. |
 | `dimensions` | The width, depth or length, and height attributes. Each value needs a number and a unit (`mm`, `cm`, `m`, `in`, `ft`), at least two must be present, and mixed units are converted to one. |
 | `target_countries`, `store_country` | The **Countries** card. Empty sends nothing. |
@@ -69,13 +69,23 @@ Built to [OpenAI's product file specification](https://developers.openai.com/com
 | `accepts_returns`, `return_deadline_in_days`, `return_policy` | The **Returns** card. A product marked not returnable always says `false`. |
 | `is_ads_eligible` | `true` on every product with **Offer products for ChatGPT adverts** ticked; left out otherwise. |
 
+## Why every row lists the whole listing
+
+Each variation is its own row, and on its own a row only knows about itself. Ask ChatGPT whether a chair comes with arms, and if the row it lands on is the armless one, it can only shrug. So every variation also carries the listing's full menu, for example:
+
+> This variation: Headrest: With Headrest; Arm Option: No Arms; Colour: Black. Available options on this product: Headrest (2 choices): With Headrest (from £196.80) or Without Headrest (from £181.20). Arm Option (2 choices): No Arms (from £181.20) or Height Adjustable Arms (from £210.00). Colour (21 choices): Black, Teal, ...
+
+Only values a shopper can buy right now are listed: disabled variations are skipped, and so are sold-out ones when the shop hides them. "From" prices are what a shopper pays today, VAT and any sale included, and are only shown where an option's values differ in price. Extras are named without prices.
+
+To read exactly what one product says, type part of its name into **Check the feed** before pressing it. The first ten matching rows are shown in full.
+
 ## Countries
 
 OpenAI's specification lists `target_countries` and `store_country` as required. As of 30th November 2026 it says the shared format represents only `US`, `CA` and `MX`, and that standard uploads are treated as `US` whatever is sent. Ask OpenAI what applies to a shop elsewhere. Both are two-letter codes; `UK` is saved as `GB`.
 
 ## Extra product details
 
-Needs [Product Attributes for Shop](Product-attributes); without it the card says so and nothing extra is sent. Only the attributes picked here are ever read, so private ones (costs, margins) stay private unless someone ticks them. A variation uses its own value, falling back to the listing's only where the listing has exactly one. Everything starts unpicked.
+Needs [Product Attributes for Shop](Product-attributes); without it the card says so and nothing extra is sent. Only the attributes picked here are ever read, so private ones (costs, margins) stay private unless someone ticks them. A variation uses its own value, falling back to the listing's only where the listing has exactly one. In descriptions an attribute goes by the name the product page shows it under, where that differs from the attribute's own. Everything starts unpicked.
 
 ## What gets left out
 
