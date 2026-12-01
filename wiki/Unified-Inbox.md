@@ -229,7 +229,9 @@ The same goes for **Reply to all** and **Forward** on that message's own dots, a
 
 **Replying to something you sent goes to the people you sent it to.** Press Reply on your own email to a supplier and the To line is the supplier, not you; Reply to all keeps the copies as copies, minus your own addresses. The way every mail program treats a reply from its Sent folder. A message that only ever went to one of your own addresses has nobody else to answer, so that one still answers its sender.
 
-Switching between **Reply** and **Reply to all** on the message's own menu refills the line, which is exactly what those two mean. Once you have edited it yourself, your answer stands and nothing rewrites it again.
+**The message you press Reply on is the one that decides.** In a conversation with several people in it - a supplier's sales contact, then your payment email to their accounts team - Reply on the sales contact's email goes to the sales contact. It used to go to whoever the newest message involved, whichever arrow you had pressed, which is how answers meant for one person turned up with another. The Reply at the top of the conversation, with no message picked, still answers the newest.
+
+Switching between **Reply** and **Reply to all** on the message's own menu refills the line, which is exactly what those two mean, and so does pressing Reply on a different message. Once you have edited it yourself, your answer stands and nothing rewrites it again.
 
 **The box no longer wears a title strip.** It used to spend a whole row along the top saying *Reply* - naming the button you had just pressed, on the screen where you are trying to read a customer's message. Which one you are writing is decided on the message itself, with the arrow or the dots beside it, and changing your mind means pressing one of those rather than anything in here.
 
