@@ -470,6 +470,8 @@ One case behaves differently on purpose: replace a photograph with something tha
 
 Saving a product is what makes the copies for its photographs, and that covers nearly everything. Two cases slip through: a bulk import, which writes hundreds of products at once and is deliberately not allowed to sit there resizing them, and the occasional picture that simply cannot be read.
 
+A third used to: saving a product the moment after uploading a photograph, before the optimiser had finished with it. If the folder already held a picture of the same name (`oak.webp` beside a fresh `oak.jpg`), neither could be given a small copy without risking the other's. Now, as soon as the optimiser renames the new one, every product using it is checked again and gets the copies it missed - no second save needed.
+
 So there's a nightly tidy-up that picks up whatever is outstanding. It works in small amounts - a few dozen pictures a night - because it is there to catch the trickle, not to work through a whole catalogue. Anything waiting its turn shows its full-size picture in the meantime, which is heavier but perfectly correct.
 
 If you have just switched this on over an existing shop, don't wait for the nightly job to grind through thousands of pictures. That's what the one-off sweep below is for.
