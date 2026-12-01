@@ -21,7 +21,11 @@ It needs the **Shop** and **Product Attributes** modules installed.
   Delivery settings. A link that names a service (the `delivery-service` part
   of a product link, as the chat assistant's product cards and emailed notes
   write it) opens the page with that service already picked, if the product
-  offers it. A choice made here is remembered for that product for the
+  offers it. A service the shopper changes here is written into the address
+  bar beside the chosen options, so the page's own address is a link to the
+  whole configuration, delivery included; a page where nobody has touched the
+  delivery keeps its address clean rather than pinning on your default. A
+  choice made here is remembered for that product for the
   rest of the visit (a reload or a trip away and back still adds it to the
   basket, not just shows it), moves that product's basket line straight away if it is
   already in the basket, and otherwise rides along onto the line the next
