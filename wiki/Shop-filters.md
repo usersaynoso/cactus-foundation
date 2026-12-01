@@ -93,6 +93,11 @@ So this module separates the two:
   swatches, tick lists or dropdowns per group - your choice.
 - **Live counts** next to each filter, recalculated as they tick (a tick never counts
   against its own siblings, so options don't vanish while you're choosing between them).
+- **Dead-end groups step aside.** A group where every option would come to nought
+  under what is already ticked - Shape and Leg type once a shopper has picked Office
+  Chairs - disappears from the panel, and comes back the moment another tick gives
+  any of its options a product again. A group with something ticked in it always
+  stays, so a tick can always be taken off.
 - Ticks within a group widen the results (Blue *or* Green); ticks across groups narrow
   them (Blue *and* Oak), and where both ticks describe a variation, **the same
   variation has to answer both**. Red and Leather asks for a red leather chair, not a
