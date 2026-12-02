@@ -274,6 +274,8 @@ never seen, so a draft can know the chair is the last one in stock without telli
 
 When the [AI](AI) module is installed and its writing provider has a key, pressing **Send** on an email first has the AI read it over for spelling and grammar. It covers new messages, replies, forwards and **Send later**.
 
+It checks capital letters as well as spelling ("hello," becomes "Hello,"), and it checks the **subject line** too wherever you can edit it: a new message always, a reply when its Subject line is open. If the email mentions an attachment ("attached", "enclosed", "please find") and nothing is attached, it stops and says so before the email goes, with **Send anyway** and **Back to editing**. Forwards are left out of that one, because the original's files ride along on their own.
+
 A small window says it is checking. **If it finds nothing, the email goes straight out** with no extra click. If it finds something, the window lists each change - your words as written, struck through, then the suggested ones and a short reason - with a tick box on each:
 
 - **Apply and send** puts the ticked changes into the email, then sends it.

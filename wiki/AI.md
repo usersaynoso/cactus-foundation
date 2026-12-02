@@ -155,6 +155,8 @@ The three drafts are deliberately different from one another, so one of them is 
 
 With the Unified Inbox installed, pressing **Send** on an email first has the AI read it over for spelling and grammar. It covers new messages, replies, forwards and Send later.
 
+It checks capital letters as well as spelling ("hello," becomes "Hello,"), and it checks the **subject line** too wherever you can edit it: a new message always, a reply when its Subject line is open. If the email mentions an attachment ("attached", "enclosed", "please find") and nothing is attached, it stops and says so before the email goes, with **Send anyway** and **Back to editing**. Forwards are left out of that one, because the original's files ride along on their own.
+
 - **Nothing wrong found:** the email goes straight out, with no extra click.
 - **Something found:** a window lists each suggested change - your words as written, struck through, then the suggested ones and a short reason - with a tick box on each. **Apply and send** puts the ticked ones into the email first. **Send as written** leaves it alone. **Back to editing** leaves it exactly as it was.
 - **The check fails or is slow:** the window says so in plain words and offers **Send anyway** or **Back**. It never stops an email going, and nothing you wrote is changed unless you press **Apply**.
