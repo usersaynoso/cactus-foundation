@@ -9,21 +9,57 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-blue)](https://www.typescriptlang.org/)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/usersaynoso/cactus-foundation?include_prereleases&label=latest%20release)](https://github.com/usersaynoso/cactus-foundation/releases/latest)
 
-[![Deploy latest release](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/usersaynoso/cactus-foundation/tree/v0.5.208)
-[![Deploy latest pre-release (beta)](https://img.shields.io/badge/Deploy-latest%20beta-black?logo=vercel)](https://vercel.com/new/clone?repository-url=https://github.com/usersaynoso/cactus-foundation)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/usersaynoso/cactus-foundation)
 
-The first button deploys the latest stable release. The second deploys straight off `main`, which is usually a day or two ahead but hasn't had a stable tag cut yet - expect the odd rough edge.
+The button deploys straight off `main`, which is where every release is cut from. If you would rather start from a particular release, pick its tag on the [releases page](https://github.com/usersaynoso/cactus-foundation/releases) and import that instead. Either way, once you are running, new releases arrive through the admin with one click.
 
 ---
 
 ## What is it?
 
-Cactus Foundation is a web application platform that gives you everything you need to run a proper website - pages, menus, users, media, and a visual drag-and-drop page editor - without requiring you to understand what any of those words mean at a technical level. You click buttons. Things happen. The website works.
+Cactus starts life as a website platform: pages, menus, media, a drag-and-drop editor, the usual. Then you switch on modules, and it quietly becomes the place the whole business runs from: the shop, the checkout, the phones, the inbox, the purchase orders, the books and the VAT return, all in one admin, all on your own database.
 
-It is deliberately small. Unlike most website platforms that arrive at your door with seventeen cookbooks, strong opinions about your fonts, and a six-week onboarding course, Cactus ships only what you need. Want forums? Add a module. Want a custom design? Use the built-in Appearance editor. Want to debate tabs versus spaces? You've picked the wrong platform for that, but the internet has no shortage of people absolutely gagging to have that conversation.
+Most small businesses run on a website, a shop platform, a helpdesk, a phone system, an accounts package and a spreadsheet holding the lot together with hope. Each one charges monthly, keeps its own copy of your customers and disagrees with the others about what happened. Cactus does all of those jobs itself, and because every module shares one set of records, they know about each other. A customer's emails, chats, phone calls, orders and quotes sit in one thread. A purchase order, the delivery it became, the supplier's bill and the VAT box it ends up in are the same record seen from four angles.
+
+It is still deliberately small at the core. Nothing above is switched on until you want it, and a site that only needs five pages and a contact form gets five pages and a contact form. Want a custom design? Use the built-in Appearance editor. Want to debate tabs versus spaces? You've picked the wrong platform for that, but the internet has no shortage of people absolutely gagging to have that conversation.
 
 **The core idea:** ship a solid foundation, extend it with optional bits, and never make sensible defaults somebody else's emergency.
+
+---
+
+## More than a website: one Tuesday on a Cactus site
+
+Take a small bike shop with a Cactus site and most of the modules switched on.
+
+- **06:10** - Somebody asks ChatGPT for a gravel bike in a medium frame under £900. The shop's product feed has already told it exactly which sizes and colours are in stock, at what price.
+- **06:14** - They land on the product page, turn the bike round in 3D, pick their frame size and colour, add a rack and mudguards that size themselves to the frame they chose, see a real delivery date rather than "3-5 working days", and pay by bank from their phone. No card fees.
+- **06:15** - The order lands in the admin and a notification lands on the owner's phone. The customer gets an invoice PDF laid out in the shop's own design.
+- **11:40** - Someone rings about an order while the owner is out on a test ride. The AI phone assistant checks who they are, tells them where it has got to, and writes the call up in the inbox, right beside that customer's last two emails and a live chat from Sunday.
+- **14:00** - Stock of a bestseller drops below its reorder level. A draft purchase order to the supplier is waiting. One approval and it is sent.
+- **Thursday** - The delivery turns up. It is checked in against the order, the supplier's invoice is matched against what was ordered and what actually arrived, and the bill goes through to the books.
+- **Quarter end** - All nine VAT boxes are worked out from those same records and filed with HMRC from the same admin. Nobody typed a figure.
+
+At no point did anybody copy anything from one system into another, because there was only one system.
+
+---
+
+## What it can run
+
+| The job | What does it |
+|---|---|
+| **The website** | Core: pages, the drag-and-drop builder, design tokens, themes, members, menus and media. Add Gazette for a blog, Boards for a forum, Directory for listings and Search to find the lot. |
+| **The shop** | The Shop module: catalogue, basket, checkout, orders, refunds, invoices, proformas, credit notes, customer accounts, discounts, tax, shipping and back-in-stock alerts. Around twenty add-ons build on it. |
+| **Selling the bigger stuff** | Quotes, a Space Planner where customers draw their own space to scale, a Modular Configurator, Product Add-ons and a guided Product Discovery flow. |
+| **Taking payment** | Stripe and PayPal built into the Shop, Square (with Apple Pay and Google Pay), and pay by bank through GoCardless, Atoa or WorldFirst. |
+| **Talking to customers** | Unified Inbox (email, live chat, contact form, calls, texts and WhatsApp in one thread per person), Live Chat, Contact Form and Twilio phone numbers. |
+| **Covering when you're not in** | AI Call Answering and the AI Agent for Live Chat: product questions answered, orders checked once the customer has proved who they are, and a name and email taken for anything else. |
+| **Buying and stock** | Purchase Orders (approvals, goods in, returns, invoice matching, reorder levels) and Stock Imports from a supplier's stock file. |
+| **The books and the tax** | UK Bookkeeping: double-entry accounts, Making Tax Digital VAT returns, profit and loss, balance sheet, fixed assets and a corporation tax computation. |
+| **Getting found** | Ultimate SEO (traditional and AI search), Google Shopping, ChatGPT Product Feed, Google Reviews, Reviews for Shop and Social Hub. |
+| **Knowing what worked** | Analytics (from first visit to placed order), Google Tag (which adverts earned their keep) and Abandoned Carts. Every one of them waits for a yes on your cookie banner. |
+| **AI, where it helps** | The AI module keeps every AI key in one place and adds AI product photographs, suggested replies and a spelling and grammar check on outgoing email. |
 
 ---
 
@@ -31,9 +67,9 @@ It is deliberately small. Unlike most website platforms that arrive at your door
 
 ### 🔑 Login with your face (or finger, or a little USB key)
 
-Cactus uses **passkeys** - the modern login method that lets you authenticate with Face ID, a fingerprint scanner, or a hardware security key. No password to forget. No "must contain one uppercase letter, one number, one hieroglyph, and a strong emotional connection to your childhood pet." You register your passkey during the five-minute setup wizard and that's it - your face is your password.
+Cactus uses **passkeys** - the modern login method that lets you authenticate with Face ID, a fingerprint scanner, or a hardware security key. No password to forget. No "must contain one uppercase letter, one number, one hieroglyph, and a strong emotional connection to your childhood pet." You register your passkey during setup and that's it - your face is your password.
 
-There's still a traditional email-and-password fallback if you're sentimental about that sort of thing, but it's not the main event.
+If a passkey isn't an option on your device, an authenticator app works just as well, and there's a traditional email-and-password fallback if you're sentimental about that sort of thing.
 
 ### 🤫 A secret admin door
 
@@ -43,7 +79,7 @@ Very British. Very effective.
 
 ### 🧱 A proper page builder, drag-and-drop and everything
 
-Every page is built using a visual drag-and-drop editor. You pick from a library of ready-made blocks - headings, text, images, videos, buttons, call-to-action banners, hero sections, cards, accordions, stats, logo strips, and more - and arrange them however you like. No code. No fighting with a theme. No accidentally demolishing the header because you moved a semicolon.
+Every page is built using a visual drag-and-drop editor. You pick from a library of ready-made blocks - headings, text, images, videos, buttons, call-to-action banners, hero sections, cards, accordions, stats, logo strips, and more - and arrange them however you like. Modules add their own blocks too, so a product grid, a review carousel or a contact form goes on a page the same way a heading does. No code. No fighting with a theme. No accidentally demolishing the header because you moved a semicolon.
 
 Blocks snap together on a canvas. What you see is (more or less) what you get.
 
@@ -53,70 +89,38 @@ Every visual aspect of the site is configurable through **Appearance**, without 
 
 - **Header** - design your site navigation exactly how you want it, with your logo, menus, and login button where you put them, using the same drag-and-drop editor.
 - **Footer** - copyright notice, links, social icons, whatever tickles your fancy.
-- **Design Tokens** - pick your brand colours, fonts, and spacing once; they apply everywhere automatically as CSS variables.
+- **Design Tokens** - pick your brand colours, fonts, and spacing once; they apply everywhere automatically.
 - **Layouts** - define reusable page body structures (full width, boxed, with sidebar) that pages can inherit or override.
 
 No hardcoded design. Every pixel is yours to move about.
 
-### 🧩 Optional modules (powers you only need when you need them)
+### 🧾 Paperwork that looks like yours
 
-Forums, comments, job boards, e-commerce - these are separate **modules** you add only when you actually want them. They install via a GitHub URL, run their own database setup during the next build, and appear in the admin panel as though they were always there. They're properly isolated so one module can't accidentally break another. The core has no idea they exist and isn't bothered.
-
-**Available modules:**
-
-- [Live Chat Powered By Chatwoot](https://github.com/cactus-foundation-modules/live-chat-powered-by-chatwoot) - real live chat with your visitors, attachments both ways, answered from your admin, from the site itself while you browse it, or from a phone app that pings you. Runs on your own little chat server (the module can build it for you), so no chat company's branding and nobody else holding your conversations.
-- [Live Chat](https://github.com/cactus-foundation-modules/live-chat) - a small, quick chat bubble that needs no chat server at all: conversations live in your own database and attachments in your own media storage. Visitors can send files, ask for a browser notification when you reply, see your replies pop up above the bubble while the chat is shut, and end the chat with a copy emailed to them. Answer from your admin, from the site itself while you browse it, or from the Unified Inbox.
-- [Shop](https://github.com/cactus-foundation-modules/shop) - a full e-commerce foundation: products, categories, collections, cart, checkout, payments, orders, refunds, customers, discounts, tax and shipping, all run from your own admin. No third-party shop platform required.
-- [Shop Variations](https://github.com/cactus-foundation-modules/shop-variations) - adds product options to the shop: size/colour variant matrices with their own price, stock, SKU and image, plus personalisation add-ons (engraving text, gift messages, dropdowns, dates and artwork uploads). Requires the Shop module.
-- [Filters for Shop](https://github.com/cactus-foundation-modules/filters-for-shop) - grouped storefront filters for variation-heavy catalogues: one filter like Blue stands for any number of real option values (Blue, Stevia Blue, Sky Blue...), and while it's ticked the product cards show the matching variation's own photo and open the product with those options pre-selected. Requires the Shop and Shop Variations modules.
-- [Product Attributes for Shop](https://github.com/cactus-foundation-modules/product-attributes-for-shop) - lets shoppers narrow the catalogue by the things they actually care about: material, colour, room, finish. Attributes can sit on a product or on one of its variants, and existing size/colour options import in one click. Requires the Shop module.
-- [Product Discovery Tool](https://github.com/cactus-foundation-modules/product-discovery-tool) - a guided buying flow for shoppers who do not yet know what to tick. They pick what sort of thing they are after, then what sort of that, then what matters to them, and the products narrow as they go. Every option along the way says what it means, what it is best for and what to watch out for, with a like-for-like comparison of the ones beside it - so somebody who cannot tell a cantilever frame from a panel end still buys the right desk. Runs on the filters you already have, so nothing is set up twice. Requires the Shop and Filters for Shop modules.
-- [Product 3D Views for Shop](https://github.com/cactus-foundation-modules/product-3d-views-for-shop) - puts a slowly turning 3D model in the product gallery beside the photographs; shoppers click it to turn, pan and zoom the product. Models attach to a product or to individual variations. With the AI module installed it also poses for photographs: turn the model to any angle and send that view over as a reference picture. Requires the Shop module.
-- [Product Downloads for Shop](https://github.com/cactus-foundation-modules/product-downloads-for-shop) - attach the manual, the spec sheet, the care card or the drawing to a product, give each one a name in plain English, and shoppers get them free under a Downloads tab on the product page. Requires the Shop module.
-- [Product Add-ons for Shop](https://github.com/cactus-foundation-modules/product-addons-for-shop) - offer other products as add-ons right on a product's page: screens with a desk, extra shelves with a cupboard. Sizes match themselves to what the shopper has configured, colours follow their choices unless overridden, sensible quantities are suggested, and everything lands in the basket as one tidy group - each piece still priced, stocked and delivered by its own rules. Call them accessories, add-ons or anything else sitewide. Requires the Shop and Shop Variations modules.
-- [Product Checks for Shop](https://github.com/usersaynoso/product-checks-for-shop) - a private notebook for shop staff: record when each part of a product listing - words, pictures, 3D models, variations, downloads - was last given a proper look, and see at a glance which products have gone longest without one. Shoppers never see any of it. Lives in its author's own account rather than the module directory, as any custom module can - install it by pasting its address. Requires the Shop and Shop Variations modules.
-- [Reviews for Shop](https://github.com/cactus-foundation-modules/reviews-for-shop) - customer reviews on your product pages: shoppers rate a product out of five and say why, you publish each one (or let them go up on their own), reply underneath, badge the ones from real customers, and optionally email past buyers to ask. Requires the Shop module.
-- [GoCardless Instant Bank Pay for Shop](https://github.com/cactus-foundation-modules/gocardless-instant-bank-pay-for-shop) - adds Instant Bank Pay at checkout: a one-off, open-banking (pay-by-bank) payment the shopper authorises straight from their banking app, with refunds and automatic confirmation. Requires the Shop module.
-- [Square Payments for Shop](https://github.com/cactus-foundation-modules/square-payment-for-shop) - adds card payment at checkout via Square's hosted checkout page, so card details never touch your site, with refunds and automatic confirmation. Requires the Shop module.
-- [Pay With Atoa for Shop](https://github.com/cactus-foundation-modules/pay-with-atoa-for-shop) - adds pay by bank at checkout through Atoa: a one-off, open-banking payment the shopper approves in their own banking app, with no card and automatic confirmation. Refunds are recorded on the order and sent from your own bank, the same way a bank transfer is refunded. Requires the Shop module.
-- [Pay via WorldFirst for Shop](https://github.com/cactus-foundation-modules/pay-via-worldfirst-for-shop) - adds Pay via WorldFirst at checkout: the shopper is sent to WorldFirst's own payment page, pays there and is brought straight back, and the order confirms itself when WorldFirst reports the money is in. Refunds are recorded on the order and sent from your WorldFirst account. Requires the Shop module.
-- [Advanced Shipping for Shop](https://github.com/cactus-foundation-modules/advanced-shipping-for-shop) - swaps vague "within a few working days" copy for a concrete, live delivery date on every product page and basket line, worked out from the supplier, category and range, a daily cut-off, and working days only (weekends and UK bank holidays skipped). Adds paid delivery-and-assembly service tiers the shopper picks per item. Requires the Shop and Product Attributes modules.
-- [Address Lookup for Shop](https://github.com/cactus-foundation-modules/address-lookup-for-shop) - shoppers type the first line of their address at checkout and pick the right one from a list; the rest of the address fills itself in. Powered by Ideal Postcodes (bring your own API key), and the fields still work the ordinary way for anyone who prefers typing. Requires the Shop module.
-- [Google Sheet Products for Shop](https://github.com/cactus-foundation-modules/google-sheet-products-for-shop) - mirror your whole catalogue into a Google Sheet you can bulk-edit, then pull the changes back in after a preview shows you exactly what will happen. Two buttons, both pressed by a human: nothing is live, nothing syncs behind your back. Requires the Shop and Shop Variations modules.
-- [Google Shopping for Shop](https://github.com/cactus-foundation-modules/google-shopping-for-shop) - puts your catalogue on Google Shopping: a Merchant Center feed in which every variation is its own listing, with its own price, photos, stock and link, grouped under its parent product. Paste one address into Merchant Center and Google keeps itself up to date; brand and barcode details set per product, and anything you'd rather keep off Google sits the feed out. Requires the Shop and Shop Variations modules.
-- [ChatGPT Product Feed for Shop](https://github.com/cactus-foundation-modules/ChatGPT-Product-Feed-for-Shop) - puts your catalogue in front of ChatGPT: a product feed in the format OpenAI's merchant tools ask for, every variation its own product with its own price, photos, stock and link, grouped under its listing. Built fresh from the shop each time it is collected; anything that would be turned away is held back and listed. Requires the Shop and Shop Variations modules.
-- [Stock Imports for Shop](https://github.com/cactus-foundation-modules/stock-import-for-shop) - give it the web address of your supplier's stock file and every product whose code appears in it keeps its stock count up to date on its own, as often as you like. A Test button shows you how many of your products the file actually knows about before you commit to it, and a Fetch Latest Stock button on the Products page is there for when you would rather not wait for the schedule. Requires the Shop module.
-- [Abandoned Carts for Shop](https://github.com/cactus-foundation-modules/abandoned-carts-for-shop) - shows you the baskets nobody finished, with whatever the shopper had typed into the checkout before they went: name, email, phone, delivery address, discount code. Optional reminder emails, worded in your own email settings, go to the ones who left an address, and the list says of each basket whether one went, when, and if not, why not. Records nothing until a shopper agrees to it on your cookie banner, deletes everything after a number of days you choose, and asks nothing of the Shop module itself. Requires the Shop module.
-- [Quote for Shop](https://github.com/cactus-foundation-modules/quote-for-shop) - for shops that quote rather than sell off the shelf. Either turn the whole shop into "Add to quote" with no checkout and prices optionally withheld, or leave checkout alone and let shoppers park a basket as a quote, fetch it back with a short code, and download it as a PDF of a document you design yourself. Quotes land in an admin list where you price them, reply, send them out and turn the accepted ones into orders. Requires the Shop module.
-- [Space Planner for Shop](https://github.com/cactus-foundation-modules/space-planner-for-shop) - shoppers draw their own room to scale, drop your catalogue into it in 2D and 3D, and find out what actually fits before they spend anything. Uses the 3D models you already have and shows everything else as a tidy labelled block at the right size, so the whole catalogue is plannable rather than the small modelled corner of it. Out the other end: a printable floor plan, a priced item list, a basket, or a quote request. Requires the Shop, Shop Variations, Product 3D Views and Quote modules.
-- [Modular Configurator for Shop](https://github.com/cactus-foundation-modules/modular-configurator-for-shop) - shoppers build a layout from a modular product's units - a sofa that turns a corner, a run of bench seating - in 3D on the product page, see how much floor it takes, and buy the whole arrangement in one go as a tidy group of basket lines. Units only join the way they physically can: arms at the ends, corners turning the right way, nothing overlapping. Requires the Shop, Shop Variations and Product 3D Views modules.
-- [Directory](https://github.com/cactus-foundation-modules/directory) - map-based listings with categories, featured entries, and a public directory page.
-- [Contact Form](https://github.com/cactus-foundation-modules/contact-form) - a contact form for any page, with an admin inbox and reply composer.
-- [Contact Form Reply Catcher](https://github.com/cactus-foundation-modules/reply-catcher) - threads real mailbox replies back into the Contact Form inbox.
-- [Boards](https://github.com/cactus-foundation-modules/boards) - a discussion forum, with polls, moderation, and a phpBB/Discourse importer.
-- [Gazette](https://github.com/cactus-foundation-modules/gazette) - a writing-first blog/news module, with tags, series, comments, reactions, an RSS feed, and a WordPress/Medium/Substack importer.
-- [Twilio](https://github.com/cactus-foundation-modules/twilio) - call forwarding for your Twilio numbers with voicemail and opening hours, call and message logs, recording playback, click-to-dial, plus sign-in codes by text message for admins and members.
-- [Ultimate SEO](https://github.com/cactus-foundation-modules/ultimate-seo) - the SEO command centre: site-wide scoring, page-by-page analysis with one-click fixes, a full site crawl audit, sitemap and robots controls, and structured-data blocks for the page builder.
-- [Google Tag](https://github.com/cactus-foundation-modules/google-tag) - tells Google Analytics and Google Ads what your visitors did and what an order was worth, so you can finally see which adverts pay for themselves. Sits behind your cookie banner: nobody is measured who has not said yes, and anyone who changes their mind is honoured on the spot. Works on its own for visitor numbers; add the Shop module and it counts the sales too.
-- [Google Reviews](https://github.com/cactus-foundation-modules/Google-Reviews) - brings your Google reviews onto your own site and keeps them up to date by itself. Hides anything under the star rating you choose, and shows the rest as a carousel that slides along on its own, a spotlight, a ticker, a grid, a wall of quotes, a list or a simple rating badge, coloured to match your site in light and dark mode.
-- [Analytics](https://github.com/cactus-foundation-modules/Analytics) - counts who visits and where they came from (search, adverts, email, social, every utm tag) and, with the Shop, which visits became orders and who placed them.
-- [AI](https://github.com/cactus-foundation-modules/AI) - the one home for every AI key your site uses. Paste in a key for Google, OpenAI, Anthropic (Claude) or ElevenLabs once, and everything else on the site borrows it instead of asking again. On top of that, with the Shop module installed, a product's Images tab grows an AI photo section: tick the photographs you already have, say what you would like, and pick from what comes back (with the 3D Views module you can add angles captured off the product's own model too). With the Unified Inbox or the Contact Form installed, every reply box grows a Suggest reply button that offers three drafts, written by Google, OpenAI or Claude, whichever you prefer. And when somebody presses Send on an email in the Unified Inbox, the words are checked for spelling and grammar first, with corrections to accept or ignore. Nothing reaches your media library until you choose it, nothing reaches the product until you save it, and nothing is sent until you send it. The phone and live chat assistants take their keys from here too, so keys already saved in the older AI modules are carried across when it installs.
-- Google AI Studio (repository deleted) - retired, replaced by the AI module above. Install AI, check your keys arrived, then uninstall this one.
-- [Search](https://github.com/cactus-foundation-modules/search) - one search box for the whole site: pages, products, articles, directory entries, forum threads and member profiles, with live results while typing, a designable results page, and an admin view of what people searched for (including the searches that found nothing).
-- [UK Bookkeeping](https://github.com/cactus-foundation-modules/uk-bookkeeping) - keep the books on your own site and file your VAT return straight to HMRC. Records income and expenses with the receipts attached, works out all nine VAT boxes from those records - you never type one - and locks everything behind a return once it has been filed. Behind that sits one proper set of books, so it will also give you a profit and loss account with last year beside it, a balance sheet that adds up, and the history of any single account down to the receipt. Reads a bank statement, as a PDF or a CSV, and ties it back to what you have already recorded so you can see whether the bank and the books agree. Keeps a register of your equipment, spreads its cost over the years you use it, and works out the tax allowances on it. Closes the year off when you are ready, and then works out the corporation tax - add-backs, allowances, losses, the small profits rate and marginal relief - and hands you every box number for the company tax return. Keeps journals for the things that are not money moving, and a director's loan account for money you put in and take out. Corrections go on the next return, exactly as HMRC expect. Works perfectly well without an HMRC connection if you file some other way.
-- [Purchase Orders](https://github.com/cactus-foundation-modules/purchase-orders) - the buying side of the business. Keep a list of who you buy from and the terms you buy on, raise a purchase order against it, have the big ones approved before they go out, and keep an unarguable record of every change. Works on its own; works better with the Shop module, which lets you pick lines straight off your catalogue, and with UK Bookkeeping, which takes the bills through to the books. Check deliveries in, send goods back, and match a supplier's invoice against what you ordered and what turned up before anybody agrees to pay it. Reorder levels raise the drafts for you, suppliers get a link to their own order, and the reports tell you what you have committed to, what is late and what you are spending with whom.
-- [Unified Inbox](https://github.com/cactus-foundation-modules/unified-inbox) - every conversation with every customer and supplier in one place: email, live chat, contact form enquiries, calls and texts, with your own orders, purchase orders, bills and quotes sitting beside them. Reads your real mailbox, answers as the address the customer wrote to, and collapses two emails, a chat and a phone call from the same person into one story. Works on its own as a proper email client; add the Live Chat, Contact Form or Twilio modules and their conversations turn up in the same list. Not a CRM, and staying that way.
-- [Social Hub](https://github.com/cactus-foundation-modules/social-hub) - connect your Facebook Page and LinkedIn Page, see what you have already posted on both, and write, schedule and publish new posts with pictures and link previews from one admin page, with step-by-step setup for both developer sites.
-- [AI Call Answering](https://github.com/cactus-foundation-modules/AI-Call-Answering) - a voice assistant for your Twilio numbers, using ElevenLabs voices: it answers product questions, suggests products from the shop, checks on orders once the caller has proved who they are, takes a name and email for anything it cannot help with, and writes up every call in the unified inbox.
-- [AI Agent for Live Chat](https://github.com/cactus-foundation-modules/AI-Agent-for-Live-Chat) - a digital assistant that answers your Live Chat: first, or only when nobody is in, as you choose. It answers product questions, shows products with Add to basket buttons, checks on orders once the visitor has proved who they are, hands a chat to a colleague when it should, steps back from time-wasters and takes a name and email for anything it cannot help with. Thinks with OpenAI.
+Invoices, credit notes, proformas, quotes and purchase orders come out as PDFs in your own colours and typefaces, with a footer you design once and see on every page of every document. Nobody receives an invoice that looks like it was printed by a machine that has never met you.
 
 ### 👥 Members (visitor accounts, kept well away from the controls)
 
 Flip one switch and your site gains a proper **members system**: registration, sign-in, public profiles, avatars, and optional members-only areas of the site. Members are completely separate from the admin Users who run the site - a member can never wander into your admin panel, and your admins never appear in the members directory. You choose the registration policy, whether usernames are a thing, and which parts of the site require signing in. With the Twilio module installed, members can even get their sign-in codes by text message.
 
+### 🎚️ Roles and permissions
+
+Not everybody who helps run the site needs the keys to all of it. Make an Editor who can change pages but not settings, a Moderator for the forum, or somebody who looks after the books and nothing else. The Admin role always has full access, and the last admin standing can't be removed, because somebody has to be in charge.
+
+### 🔔 Alerts on your phone
+
+New orders, customer questions and warnings can be pushed straight to your phone or laptop, with no admin tab open. You choose which kinds are worth interrupting you for.
+
+### 💾 Backups you can actually restore
+
+One button downloads a complete copy of your site's database, taken at a single instant so a busy shop's orders and counters all agree with each other. On your own server, backups can also run on a schedule into your own storage. And if a backup can't guarantee it will restore, it refuses to be written at all: a loud failure today beats a quiet one in the middle of an emergency.
+
 ### 🔄 One-click updates
 
-Cactus checks for new releases and shows them in **Settings → Updates**, release notes included - written for humans, not robots. One click and your site updates itself; the little bell in the admin sidebar keeps you posted on how the redeploy is getting on. No terminal, no `git pull`, no crossing of fingers.
+Cactus checks for new releases and shows them in **Settings → Updates**, release notes included - written for humans, not robots. One click and your site updates itself; the little bell in the admin sidebar keeps you posted on how it's getting on. No terminal, no `git pull`, no crossing of fingers.
+
+### 🏠 Host it where you like
+
+Cactus runs on **Vercel**, on **Netlify**, or on **a Linux server of your own**. On your own server, every update is built alongside the running site, checked that it starts, and only then handed the visitors, with the last few versions kept for rollback. One server can run several sites, each with its own database. It can also keep ready-made copies of your pages, so a sudden crowd gets served without anything breaking a sweat.
 
 ### 🎭 Themes
 
@@ -124,7 +128,7 @@ Beyond the Appearance editor, whole **themes** can be installed through the admi
 
 ### 📸 Image storage that won't bankrupt you
 
-Photos and images go into cloud storage (your choice of provider - Backblaze, Amazon S3, Cloudflare, Cloudinary, and several others) and are served through a **Cloudflare Worker** - a fast, cheap middleman that handles resizing and caching. This matters because some hosting platforms charge handsomely for serving large files through their infrastructure. The Worker handles all of that outside the expensive bits. Your bank account remains in better shape than anticipated.
+Photos and images go into cloud storage of your choice - Backblaze, Amazon S3, Cloudflare R2, Cloudinary, and several others. You can serve them through a **Cloudflare Worker** (a fast, cheap middleman that handles resizing and caching, outside the expensive bits of your hosting) or straight from your own bucket with no Worker at all. Your bank account remains in better shape than anticipated.
 
 Ten media providers are supported. Pick whichever you already have, or whichever looks least threatening.
 
@@ -143,11 +147,93 @@ It's not flashy. Security rarely is. But it's real, and it works, which is rathe
 
 ### 📋 GDPR done properly (well, decently)
 
-Users can export all their data in one click, delete their account with a sensible confirmation step, and the footer links to your privacy policy and terms of service once you've set those up. The last admin standing cannot delete their own account - the software physically prevents it. Someone has to be in charge, and the software has strong opinions about who that is.
+A cookie banner that means it: nothing that measures visitors - analytics, advertising tags, abandoned basket tracking - runs until the visitor has said yes, and anyone who changes their mind is honoured on the spot. Users can export all their data in one click, delete their account with a sensible confirmation step, and the footer links to your privacy policy and terms of service once you've set those up. The last admin standing cannot delete their own account - the software physically prevents it.
 
 ### 🧭 A setup wizard you'll actually finish
 
-Five steps. About five minutes. No YAML files. No config arrays with twenty-seven nested keys. You pick your secret admin path, register your passkey, name your site, and copy down a recovery code for emergencies. That's it. The dashboard then shows you a friendly checklist of optional features you haven't configured yet, with explanations that don't assume you know what an API key is.
+Three steps. No YAML files. No config arrays with twenty-seven nested keys. Connect your hosting, connect a database, then create your account and pick your secret admin path. The dashboard then shows you a friendly checklist of optional features you haven't configured yet, with explanations that don't assume you know what an API key is.
+
+---
+
+## Modules
+
+Everything beyond the core is a **module** you add only when you actually want it. Modules install from a GitHub address, set up their own database tables during the next build, and appear in the admin as though they were always there. They're properly isolated so one module can't accidentally break another, and modules that know about each other light up extra features when both are installed (the Unified Inbox shows a customer's orders, for instance, but only if the Shop is there). The core has no idea any of them exist and isn't bothered.
+
+Each module's name links to its code; **guide** links to its page in the wiki.
+
+### The shop
+
+- **[Shop](https://github.com/cactus-foundation-modules/shop)** ([guide](wiki/Shop.md)) - a full e-commerce foundation run from your own admin: products, categories, collections, basket, checkout, Stripe and PayPal, orders, refunds, invoices, proformas, credit notes, customer accounts, discounts, tax, shipping and back-in-stock alerts. No third-party shop platform required.
+- **[Shop Variations](https://github.com/cactus-foundation-modules/shop-variations)** ([guide](wiki/Shop-variations.md)) - size and colour options, each with its own price, stock, SKU and photo, plus personalisation such as engraving text, gift messages, dates and artwork uploads.
+- **[Product Attributes for Shop](https://github.com/cactus-foundation-modules/product-attributes-for-shop)** ([guide](wiki/Product-attributes.md)) - lets shoppers narrow the catalogue by the things they care about (material, colour, finish) and builds the Specification tab on each product page.
+- **[Filters for Shop](https://github.com/cactus-foundation-modules/filters-for-shop)** ([guide](wiki/Shop-filters.md)) - one filter like Blue stands for every blue-ish option you sell, product cards show the matching variation's own photo, and any filtered view can become a page of its own with its own address and title. Requires Shop Variations.
+- **[Product Discovery Tool](https://github.com/cactus-foundation-modules/product-discovery-tool)** ([guide](wiki/Product-Discovery.md)) - a guided buying flow for shoppers who don't know the jargon: they pick what they're after, then what matters to them, and every option explains itself and compares itself with its neighbours. Requires Filters for Shop.
+- **[Product 3D Views for Shop](https://github.com/cactus-foundation-modules/product-3d-views-for-shop)** ([guide](wiki/Product-3D-views.md)) - a slowly turning 3D model in the product gallery that shoppers can turn, pan and zoom, attached to a product or to each variation.
+- **[Product Downloads for Shop](https://github.com/cactus-foundation-modules/product-downloads-for-shop)** ([guide](wiki/Product-downloads.md)) - manuals, spec sheets and care cards under a Downloads tab on the product page.
+- **[Product Add-ons for Shop](https://github.com/cactus-foundation-modules/product-addons-for-shop)** ([guide](wiki/Product-Add-ons.md)) - offer other products as add-ons on a product's page, sized and coloured to match what the shopper chose, landing in the basket as one tidy group. Requires Shop Variations.
+- **[Reviews for Shop](https://github.com/cactus-foundation-modules/reviews-for-shop)** ([guide](wiki/Reviews.md)) - star ratings and reviews on product pages, moderated by you, with replies, verified-buyer badges and optional emails inviting past customers to leave one.
+- **[Advanced Shipping for Shop](https://github.com/cactus-foundation-modules/advanced-shipping-for-shop)** ([guide](wiki/Advanced-Shipping.md)) - a real delivery date on every product and basket line, worked out from the supplier, a daily cut-off and working days only, plus paid delivery services picked per item. Requires Product Attributes.
+- **[Address Lookup for Shop](https://github.com/cactus-foundation-modules/address-lookup-for-shop)** ([guide](wiki/Address-Lookup.md)) - shoppers type the first line of their address and pick it from a list, via Ideal Postcodes or Google.
+- **[Abandoned Carts for Shop](https://github.com/cactus-foundation-modules/abandoned-carts-for-shop)** ([guide](wiki/Abandoned-Carts.md)) - the baskets nobody finished, with whatever the shopper had typed before they left, and optional reminder emails. Records nothing without cookie consent.
+
+### Selling the bigger stuff
+
+- **[Quote for Shop](https://github.com/cactus-foundation-modules/quote-for-shop)** ([guide](wiki/Quotes.md)) - turn the whole shop into "Add to quote", or let shoppers park a basket as a quote, fetch it back with a short code and download it as a PDF you designed. You price, send and convert accepted quotes into orders.
+- **[Space Planner for Shop](https://github.com/cactus-foundation-modules/space-planner-for-shop)** ([guide](wiki/Space-planner.md)) - customers draw their own space to scale, place your products in it in 2D and 3D, and leave with a floor plan, a priced list, a basket or a quote request. Requires Shop Variations, Product 3D Views and Quote.
+- **[Modular Configurator for Shop](https://github.com/cactus-foundation-modules/modular-configurator-for-shop)** ([guide](wiki/Modular-Configurator.md)) - for anything built from units that join end to end and turn corners: shoppers assemble a layout in 3D, units only join the way they physically can, and the whole arrangement is bought in one go. Requires Shop Variations and Product 3D Views.
+
+### Taking payment
+
+- **[Square Payments for Shop](https://github.com/cactus-foundation-modules/square-payment-for-shop)** - card payments in Square's own fields on your checkout, with Apple Pay and Google Pay, or on Square's hosted page. Card details never touch your site.
+- **[GoCardless Instant Bank Pay for Shop](https://github.com/cactus-foundation-modules/gocardless-instant-bank-pay-for-shop)** - pay by bank: the shopper approves a one-off payment in their banking app, with refunds and automatic confirmation.
+- **[Pay With Atoa for Shop](https://github.com/cactus-foundation-modules/pay-with-atoa-for-shop)** ([guide](wiki/Pay-With-Atoa.md)) - pay by bank through Atoa, no card and no card fees, confirmed automatically.
+- **[Pay via WorldFirst for Shop](https://github.com/cactus-foundation-modules/pay-via-worldfirst-for-shop)** ([guide](wiki/Pay-Via-WorldFirst.md)) - shoppers pay on WorldFirst's own page and the order confirms itself when the money is in.
+
+### Getting the catalogue out there
+
+- **[Google Shopping for Shop](https://github.com/cactus-foundation-modules/google-shopping-for-shop)** ([guide](wiki/Google-Shopping.md)) - a Merchant Center feed in which every variation is its own listing, plus a review feed so your star ratings show on Google, and Google's own seller survey after checkout. Requires Shop Variations.
+- **[ChatGPT Product Feed for Shop](https://github.com/cactus-foundation-modules/ChatGPT-Product-Feed-for-Shop)** ([guide](wiki/ChatGPT-Product-Feed.md)) - puts your catalogue in front of ChatGPT, every variation its own product, built fresh each time it is collected. Requires Shop Variations.
+- **[Google Sheet Products for Shop](https://github.com/cactus-foundation-modules/google-sheet-products-for-shop)** ([guide](wiki/Google-Sheet-Products.md)) - mirror the catalogue into a Google Sheet, bulk-edit it, and pull the changes back after a preview shows exactly what will happen. Requires Shop Variations.
+- **[Stock Imports for Shop](https://github.com/cactus-foundation-modules/stock-import-for-shop)** ([guide](wiki/Stock-Imports.md)) - point it at a supplier's stock file and your stock counts keep themselves up to date on a schedule you set.
+
+### Talking to customers
+
+- **[Unified Inbox](https://github.com/cactus-foundation-modules/unified-inbox)** ([guide](wiki/Unified-Inbox.md)) - every conversation with every customer and supplier in one place: email, live chat, contact form, calls, texts and WhatsApp, with their orders, quotes, purchase orders and bills beside them. A proper email client on its own. Not a CRM, and staying that way.
+- **[Live Chat](https://github.com/cactus-foundation-modules/live-chat)** ([guide](wiki/Chat.md)) - a quick chat bubble that needs no chat company: conversations in your own database, files both ways, browser notifications for visitors and an emailed transcript when they're done.
+- **[Contact Form](https://github.com/cactus-foundation-modules/contact-form)** ([guide](wiki/Contact-form.md)) - a contact form for any page, with an admin inbox and reply composer.
+- **[Contact Form Reply Catcher](https://github.com/cactus-foundation-modules/reply-catcher)** ([guide](wiki/Reply-catcher.md)) - threads real mailbox replies back into the Contact Form inbox. Requires Contact Form.
+- **[Twilio](https://github.com/cactus-foundation-modules/twilio)** ([guide](wiki/Twilio.md)) - call forwarding with voicemail and opening hours, call and message logs, recordings, click-to-dial, WhatsApp messaging, and sign-in codes by text.
+- **[Social Hub](https://github.com/cactus-foundation-modules/social-hub)** ([guide](wiki/Social-Hub.md)) - your Facebook and LinkedIn pages in one place: what you've posted, and new posts written, scheduled and published from the admin.
+
+### Covering when you're not in
+
+- **[AI Call Answering](https://github.com/cactus-foundation-modules/AI-Call-Answering)** ([guide](wiki/AI-Call-Answering.md)) - a voice assistant for your Twilio numbers, speaking with ElevenLabs or OpenAI voices: it answers product questions, suggests products, checks orders once the caller has proved who they are, and writes every call up in the inbox. Requires AI, Twilio, Shop and Unified Inbox.
+- **[AI Agent for Live Chat](https://github.com/cactus-foundation-modules/AI-Agent-for-Live-Chat)** ([guide](wiki/AI-Agent-for-Live-Chat.md)) - a digital assistant on your Live Chat, first or only when nobody's in: it shows products with Add to basket buttons, reads the photos visitors send, checks orders, raises returns, and hands over to a colleague when it should. Requires AI, Live Chat, Shop and Unified Inbox.
+
+### Buying, money and tax
+
+- **[Purchase Orders](https://github.com/cactus-foundation-modules/purchase-orders)** ([guide](wiki/Purchase-Orders.md)) - suppliers and their terms, purchase orders with approvals, goods checked in, returns, and supplier invoices matched against what was ordered and what arrived before anybody pays. Reorder levels raise drafts for you. Better still with the Shop and UK Bookkeeping.
+- **[UK Bookkeeping](https://github.com/cactus-foundation-modules/uk-bookkeeping)** ([guide](wiki/UK-Bookkeeping.md)) - one proper set of double-entry books on your own site: income and expenses with receipts attached, Making Tax Digital VAT returns filed straight to HMRC, bank statements reconciled, fixed assets and their allowances, profit and loss, balance sheet, year end and a corporation tax computation with every box number.
+
+### Getting found and knowing what worked
+
+- **[Ultimate SEO](https://github.com/cactus-foundation-modules/ultimate-seo)** ([guide](wiki/Ultimate-SEO.md)) - site-wide scoring, page analysis with one-click fixes, crawl audits, sitemap and robots controls, structured data, and the AI half: llms.txt, a plain-text twin of every page, AI crawler controls and a read-only catalogue search for AI agents.
+- **[Search](https://github.com/cactus-foundation-modules/search)** ([guide](wiki/Search.md)) - one search box for pages, products, articles, directory entries, forum threads and members, with live results and a record of what people searched for and didn't find.
+- **[Analytics](https://github.com/cactus-foundation-modules/Analytics)** ([guide](wiki/Analytics.md)) - who visits and where they came from, every utm tag included, and with the Shop, which visits became orders. Counted on your own site, behind your cookie banner.
+- **[Google Tag](https://github.com/cactus-foundation-modules/google-tag)** ([guide](wiki/Google-Tag.md)) - tells Google Analytics and Google Ads what visitors did and what each order was worth, so you can see which adverts pay for themselves. Only for visitors who said yes.
+- **[Google Reviews](https://github.com/cactus-foundation-modules/Google-Reviews)** ([guide](wiki/Google-Reviews.md)) - your Google reviews on your own site, refreshed daily, shown as a carousel, grid, ticker, wall of quotes or rating badge.
+
+### Publishing and community
+
+- **[Gazette](https://github.com/cactus-foundation-modules/gazette)** ([guide](wiki/Gazette.md)) - a writing-first blog with tags, series, comments, reactions, RSS and an importer for WordPress, Medium and Substack.
+- **[Boards](https://github.com/cactus-foundation-modules/boards)** ([guide](wiki/Boards.md)) - a discussion forum with polls, moderation, email digests and a phpBB/Discourse importer.
+- **[Directory](https://github.com/cactus-foundation-modules/directory)** ([guide](wiki/Directory.md)) - map-based listings with categories, featured entries and a public directory page.
+
+### AI
+
+- **[AI](https://github.com/cactus-foundation-modules/AI)** ([guide](wiki/AI.md)) - the one home for every AI key your site uses (Google, OpenAI, Anthropic and ElevenLabs), which every other module borrows. Adds AI product photographs made from the ones you already have, a Suggest reply button on every reply box, and a spelling and grammar check before an email is sent. Nothing reaches your media library, a product or a customer until you choose it.
+
+Anyone can write a module, and any module can be installed by pasting its GitHub address, whether or not it lives in the directory above. See [Authoring a module](wiki/Authoring-a-module.md).
 
 ---
 
@@ -155,19 +241,19 @@ Five steps. About five minutes. No YAML files. No config arrays with twenty-seve
 
 ### What you'll need
 
-- A [Vercel](https://vercel.com) account - Hobby plan is fine
+- Somewhere to host it: a [Vercel](https://vercel.com) account (the Hobby plan is fine), a [Netlify](https://www.netlify.com) account, or a Linux server of your own
 - Node.js 22 or later on your computer (for local development)
-- A database - either a free [Neon](https://neon.tech) account (Cactus can create one for you, automatically, during setup) or a PostgreSQL connection string you already have
+- A database - either a free [Neon](https://neon.tech) account (Cactus can create one for you during setup) or a PostgreSQL connection string you already have
 - `npm` - not yarn, not pnpm. Just npm. The repo is quite firm about this.
 
-### Step 1: Get the code onto Vercel
+### Step 1: Get the code onto your host
 
 ```bash
 git clone https://github.com/usersaynoso/cactus-foundation.git my-site
 cd my-site
 ```
 
-Import the project into your Vercel dashboard. Before deploying, add these environment variables in Vercel's project settings:
+**On Vercel**, import the project into your dashboard and, before deploying, add these environment variables in the project settings:
 
 | Variable | How to get it |
 |----------|---------------|
@@ -183,17 +269,19 @@ Import the project into your Vercel dashboard. Before deploying, add these envir
 |----------|--------------|
 | `NEON_API_KEY` | Cactus provisions a free PostgreSQL database automatically. Get one at [console.neon.tech](https://console.neon.tech) → Account Settings → API keys. |
 
+**On Netlify**, import the repository as a new site and deploy. The setup wizard asks for a Netlify access token and writes every setting for you.
+
+**On your own server**, follow [First deploy to your own server](wiki/Getting-started.md#first-deploy-to-your-own-server) in the wiki, which goes from a fresh Ubuntu box to a running site.
+
 ### Step 2: Deploy and run the setup wizard
 
-Deploy. Vercel builds the app. Visit your production URL. You'll be redirected to `/_setup`. The wizard walks you through five steps:
+Deploy, visit your site's address, and you'll be sent to the setup wizard:
 
-1. **Connect your project** - checks everything's wired up. If you added `NEON_API_KEY`, there's a button to create a database automatically. If you already have one, paste in the connection string.
-2. **Admin account** - your name, email, and passkey registration. Your face or fingerprint become your login from this point.
-3. **Admin path** - pick your secret admin URL. The wizard suggests something like `lemon-4f8a2c`. Keep it. Don't share it.
-4. **Name your site** - site name and timezone.
-5. **Recovery code** - shown once, never again. The system stores only a hash of it. Put it in your password manager, or write it on a bit of paper and keep it somewhere sensible. Not the kitchen drawer. That drawer is a graveyard for batteries, rubber bands, and good intentions - your recovery code deserves better.
+1. **Connect your hosting** - checks everything's wired up and lets you choose your domain. If there's no database yet, you can have one created automatically or paste in a connection string you already have.
+2. **Database** - connects your database and sets it up.
+3. **Account and configure** - your username and email, then a passkey (or an authenticator app if you prefer), your secret admin path, your site's name and its timezone. The wizard suggests an admin path like `lemon-4f8a2c`. Keep it. Don't share it.
 
-Click "I've saved it." You're in.
+You're in.
 
 ### Step 3: Go live when you're ready
 
@@ -211,7 +299,7 @@ Provide either:
 - **SMTP**: add `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`
 
 ### Image uploads (enables the media library)
-Choose a provider in Settings → General → Media and add the corresponding credentials. Supported options include Backblaze B2, Cloudflare R2, AWS S3, DigitalOcean Spaces, Wasabi, MinIO, Vercel Blob, Supabase Storage, Cloudinary, and ImageKit. For most of these, you'll also deploy a Cloudflare Worker from `workers/media-worker/` - full instructions are in the [Configuration reference](wiki/Configuration-reference.md).
+Choose a provider in Settings → General → Media and add the corresponding credentials. Supported options include Backblaze B2, Cloudflare R2, AWS S3, DigitalOcean Spaces, Wasabi, MinIO, Vercel Blob, Supabase Storage, Cloudinary, and ImageKit. Most of them can either be served straight from the bucket or through a Cloudflare Worker from `workers/media-worker/` - full instructions are in the [Configuration reference](wiki/Configuration-reference.md).
 
 ### Module installs (enables installing extensions)
 Create a GitHub personal access token with `repo` scope, then add `GITHUB_API_TOKEN` and `GITHUB_REPO` (format: `owner/repo`, pointing at your Cactus fork).
@@ -230,7 +318,7 @@ npm run db:migrate            # set up the database schema
 npm run dev                   # start the dev server
 ```
 
-The app runs at `http://localhost:3000`. Passkeys work on localhost - Cactus handles the technical side of that automatically, so you don't have to.
+The app runs at `http://localhost:3000`. Passkeys work on localhost - Cactus handles the technical side of that automatically, so you don't have to. See [Running locally](wiki/Running-locally.md) for what behaves differently on your own machine.
 
 ---
 
@@ -239,13 +327,14 @@ The app runs at `http://localhost:3000`. Passkeys work on localhost - Cactus han
 ```
 /
 ├── app/                    The pages and behind-the-scenes endpoints
-│   ├── _cactus_admin/      Admin panel (only reachable via your secret path)
-│   ├── _setup/             Setup wizard (disappears once you've finished it)
-│   ├── _status/            Coming-soon and maintenance pages
+│   ├── cactus-admin/       Admin panel (only reachable via your secret path)
+│   ├── setup/              Setup wizard (disappears once you've finished it)
+│   ├── cactus-status/      Coming-soon and maintenance pages
 │   └── (public)/           Your actual website, as the world sees it
 │
 ├── lib/                    The engine room - auth, media, config, permissions, page builder
-├── workers/media-worker/   Cloudflare Worker - serves your images without involving Vercel
+├── modules/                Installed modules, fetched at build time
+├── workers/media-worker/   Cloudflare Worker - serves your images cheaply
 ├── scripts/                Build-time utilities (migrations runner, etc.)
 ├── prisma/                 Database schema - the canonical source of truth
 └── wiki/                   Full documentation, in plain English
@@ -259,7 +348,7 @@ Everything in more depth is in the `/wiki` folder:
 
 **Getting going**
 - **[Home](wiki/Home.md)** - overview and philosophy
-- **[Getting started](wiki/Getting-started.md)** - the full setup process, step by step
+- **[Getting started](wiki/Getting-started.md)** - the full setup process on Vercel, Netlify or your own server
 - **[Running locally](wiki/Running-locally.md)** - developing on your own machine
 
 **Day-to-day**
@@ -267,11 +356,10 @@ Everything in more depth is in the `/wiki` folder:
 - **[Managing media](wiki/Managing-media.md)** - the media library, providers, and optimisation
 - **[Managing users](wiki/Managing-users.md)** - admin users, roles, and permissions
 - **[Members](wiki/Members.md)** - visitor accounts, profiles, and members-only areas
-- **[Appearance and design](wiki/Appearance-and-design.md)** - header, footer, design tokens, layouts
+- **[Appearance and design](wiki/Appearance-and-design.md)** - header, footer, design tokens, layouts, document footers
 - **[Modules](wiki/Modules.md)** - installing, updating, and removing modules
 
-**Module guides**
-- **[Shop](wiki/Shop.md)**, **[Directory](wiki/Directory.md)**, **[Boards](wiki/Boards.md)**, **[Gazette](wiki/Gazette.md)**, **[Twilio](wiki/Twilio.md)**, **[Unified Inbox](wiki/Unified-Inbox.md)**, **[Reply Catcher](wiki/Reply-catcher.md)**, **[Purchase Orders](wiki/Purchase-Orders.md)**
+**Module guides** - each module in the [Modules](#modules) list above links to its own guide.
 
 **For the curious and the technical**
 - **[Architecture overview](wiki/Architecture-overview.md)** - how everything fits together
@@ -284,14 +372,9 @@ Everything in more depth is in the `/wiki` folder:
 
 ## One important rule about databases
 
-Cactus has exactly one rule it will not bend on: **database schema migrations run only during a Vercel build, never from the running app.**
+Cactus has exactly one rule it will not bend on: **database schema changes run only while the site is being built, never from the running app.**
 
-The build command is:
-```
-prisma generate && node scripts/build-migrate.mjs && next build
-```
-
-That's it. No "apply schema on startup." No "run a migration via an API endpoint." This isn't laziness - it's the design. A migration that fires from a live server and goes wrong is the sort of thing that ruins evenings, weekends, and your faith in computers generally. Running it only at build time, where the build either succeeds or fails cleanly, means you always know where you stand.
+Whichever host you use, the build applies any pending changes before the new version of the site exists, and the build either succeeds or fails cleanly. No "apply schema on startup." No "run a migration via an API endpoint." This isn't laziness - it's the design. A migration that fires from a live server and goes wrong is the sort of thing that ruins evenings, weekends, and your faith in computers generally. Running it only at build time means you always know where you stand.
 
 If you're building a module: write `.sql` files, put them in `migrations/`, and the build runner handles the rest. The wiki explains the convention.
 
@@ -300,16 +383,19 @@ If you're building a module: write `.sql` files, put them in `migrations/`, and 
 ## Frequently asked questions (nobody has asked these yet but they will)
 
 **Q: Can I run this without Vercel?**
-A: In theory, yes - it's a Next.js app with a PostgreSQL database, nothing exotic. In practice, the Edge Config integration, deployment webhooks, and automatic database provisioning are all built around Vercel. You could re-wire those bits for another platform, but that's a project in itself, and you'd be largely on your own. Not impossible. Just a significant amount of faff.
+A: Yes. Netlify works, and so does a Linux server of your own, which can run several Cactus sites side by side and roll any of them back if an update misbehaves. The [Getting started](wiki/Getting-started.md) guide covers all three, including what differs on each.
+
+**Q: Is it really a replacement for my shop platform, helpdesk and accounts package?**
+A: For a lot of small businesses, yes - that's rather the point of the modules. It is not trying to be everything to everyone: there's no CRM and no payroll, and UK Bookkeeping is, as the name suggests, for UK businesses. Switch on the parts that fit, and keep using whatever you're happy with for the rest.
 
 **Q: Why can't I use pnpm?**
 A: Because the repo uses `package-lock.json` and enforces npm. Using a different package manager in the same project is how you end up with subtle version drift and an afternoon debugging something that should have been perfectly obvious. It's not personal. It's just tidy.
 
-**Q: What if I lose my passkey AND my recovery code?**
-A: There's a procedure in [Self-hosting and operations](wiki/Self-hosting-and-operations.md) under "Completely locked out." It involves a database connection and isn't fun, but it exists. This is a persuasive argument for keeping your recovery code somewhere sensible - your password manager, a printed sheet in a filing cabinet, anywhere that isn't the kitchen drawer.
+**Q: What if I lose my passkey AND can't get into my email?**
+A: There's a procedure in [Self-hosting and operations](wiki/Self-hosting-and-operations.md) under "Completely locked out." It involves a database connection and isn't fun, but it exists. This is a persuasive argument for registering a second passkey, or an authenticator app, while you still can.
 
 **Q: Is this production-ready?**
-A: The security model is real, the architecture is solid, and it's been built with care. It is, however, a young project made by humans who drink too much tea and occasionally miss edge cases. Keep backups. Read the operations guide. Let us know when something's not right.
+A: It already runs a real shop taking real orders. The security model is real, the architecture is solid, and it's been built with care. It is, however, made by humans who drink too much tea and occasionally miss edge cases. Keep backups. Read the operations guide. Let us know when something's not right.
 
 **Q: Why "Cactus"?**
 A: Low-maintenance. Sharp edges where they matter. Surprisingly resilient. And it thrives in hostile environments, which describes most of the internet. The metaphor does most of the work.

@@ -213,4 +213,4 @@ These used to belong to the AI Call Answering and AI Agent for Live Chat modules
 
 ---
 
-**Wiki:** [Home](Home) · [Shop](Shop) · [Unified Inbox](Unified-Inbox) · [Contact form](Contact-form) · [AI Call Answering](AI-Call-Answering) · [AI Agent for Live Chat](AI-Agent-for-Live-Chat) · [Google AI Studio](Google-AI-Studio) · [Managing media](Managing-media) · [Modules](Modules) · [Product 3D views](Product-3D-views) · [Configuration reference](Configuration-reference)
+**Wiki:** [Home](Home) · [Shop](Shop) · [Unified Inbox](Unified-Inbox) · [Contact form](Contact-form) · [AI Call Answering](AI-Call-Answering) · [AI Agent for Live Chat](AI-Agent-for-Live-Chat) · [Managing media](Managing-media) · [Modules](Modules) · [Product 3D views](Product-3D-views) · [Configuration reference](Configuration-reference)

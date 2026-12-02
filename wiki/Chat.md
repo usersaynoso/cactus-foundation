@@ -4,7 +4,7 @@ The `chat` module puts a small chat bubble on your site and lets you talk to vis
 
 Repo: `cactus-foundation-modules/live-chat`
 
-> **Not to be confused with** [Live Chat Powered By Chatwoot](Live-Chat), the older and considerably busier module. The two can be installed side by side while you move over.
+> **Replaces** [Live Chat Powered By Chatwoot](Live-Chat), the older, retired and considerably busier module. The two can be installed side by side while you move over.
 
 ## Getting started
 
@@ -129,4 +129,4 @@ Chats with nothing said in them for longer than the number of months you set (12
 
 ---
 
-**Wiki:** [Home](Home) · [Modules](Modules) · [Unified Inbox](Unified-Inbox) · [Live Chat Powered By Chatwoot](Live-Chat)
+**Wiki:** [Home](Home) · [Modules](Modules) · [Unified Inbox](Unified-Inbox)
