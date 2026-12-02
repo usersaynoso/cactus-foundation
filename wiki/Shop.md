@@ -175,6 +175,17 @@ Leave it as a draft to keep working on it privately, or set it **Active** to put
 
 Both the products list and a product's own edit page carry a **Preview** button - the list's sits beside each row's actions, the edit page's just under Save - opening the live shop page in a new tab. Active products open for anyone; **draft** ones open too, but only while you are signed in to the admin - everyone else gets a page-not-found, and a banner on the page tells you it is still a draft. Archived products grey the button out, since there is nothing to preview.
 
+#### Letting a supplier see a draft
+
+Sometimes the person who needs to check a new listing is not on your staff: the supplier making it, say, who would like to point out that the colour is called Slate, not Grey. On a draft product's edit page a **Supplier preview** card sits under Visibility. Type a password there (or press **Make one up**) and press **Set password**, then **Copy link and password** and send both to whoever needs them.
+
+When they open the link they are asked for the password, and once they have typed it they see the product page just as a customer will, with a banner saying it is a private preview. Nobody else can see it: anyone without the password still gets a password box rather than the product, it never appears in your shop's listings, search or sitemap, search engines are told to keep out, and it cannot be bought. Their browser remembers the password for 30 days.
+
+- **Change the password** and everyone you gave the old one to is locked out straight away. **Turn off** does the same and puts the draft back to staff only.
+- The password only does anything while the product is a draft. Set it Active and it is public anyway; set it Archived and it is shut whatever the password says.
+- Send the link the card gives you rather than the product's plain address. It carries a small `?key=preview` on the end that stops a speed cache in front of your site handing back the password box after the right password.
+- Duplicating a product does not copy its preview password.
+
 And the same trip the other way round. While you're signed in and allowed to edit products, the product's name on its own shop page is a link back to its edit page, opening in a new tab so the shop page you were checking stays where it is. There's a faint pencil beside the name to remind you it's there. Spot a typo while browsing your own shop, click the name, fix it - no hunting through the products list for the right row. Customers see none of this: to anyone who isn't signed in with permission to edit products, the name is just a name, and the link is never put on the page in the first place.
 
 The same shortcut is now on the cards as well, so a category page, a search results page, a collection or any grid of products is a list of edit links to whoever's allowed one. Click the picture or anywhere else on the card and you go to the product page as always; click the name itself, pencil and all, and you land in its editor in a new tab. Handy for working down a category fixing prices, rather than matching rows in the products list to what you were looking at. Again, shoppers get a plain name and nothing else.
