@@ -149,6 +149,19 @@ or out** filter has an **Internal transfers** setting if you want only those.
 They also appear under **Journals**, because underneath that is what they are;
 either place, **Open the transfer** takes you back to the form you filled in.
 
+**A run of transfers can be recorded straight from Reconcile.** Tick the
+statement lines, choose the other account under **Moved to or from** in the bar
+that appears, and press **Record as transfers**. Each line gets its own transfer,
+going the way the line did: money out of the account you are reconciling went
+into the one you chose, money in came out of it, so a mix of the two in one
+selection is fine. The date, amount and reference come off the bank's line and
+each one is ticked off as it is written. If the other half is already in the
+books (you did the savings statement first, say) the line is ticked off against
+that transfer instead of a second one being written, which would move the money
+twice. A line with two or more transfers that could fit is left for you to pick
+on the line itself, and a line that is set aside, already partly explained, or
+in a closed year is named beside its row rather than holding up the rest.
+
 **"Date it was paid" starts empty, and empty means not paid yet.** Fill it in
 when the money actually moves. Until you do, the entry counts as outstanding: it
 sits under **Who owes what**, aged from the invoice date, and it shows in what

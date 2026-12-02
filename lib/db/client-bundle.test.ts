@@ -36,6 +36,15 @@ const PRISMA_MODULE = join(ROOT, 'lib/db/prisma.ts')
 const SCAN_DIRS = ['app', 'components', 'lib', 'modules']
 const SKIP_DIRS = new Set(['node_modules', '.next', '.git', '.vercel', '.claude', 'dist'])
 
+// Each file is wanted twice (its imports, and whether it is a client component), and
+// reading the tree is most of this test's cost, so read each one once.
+const sources = new Map<string, string>()
+function source(file: string): string {
+  let src = sources.get(file)
+  if (src === undefined) sources.set(file, (src = readFileSync(file, 'utf8')))
+  return src
+}
+
 function walk(dir: string, out: string[] = []): string[] {
   if (!existsSync(dir)) return out
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -69,7 +78,7 @@ function resolveSpecifier(spec: string, importer: string): string | null {
  * later statement's `from` and inventing edges that do not exist.
  */
 function runtimeImports(file: string): string[] {
-  const src = readFileSync(file, 'utf8')
+  const src = source(file)
   const specs: string[] = []
 
   const withClause = /^[ \t]*(?:import|export)[ \t]+(type[ \t]+)?([^'"]*?)[ \t\n\r]*from[ \t]*['"]([^'"]+)['"]/gm
@@ -95,23 +104,57 @@ function runtimeImports(file: string): string[] {
   return specs
 }
 
-/** Shortest import chain from `file` to prisma, or null if it cannot reach it. */
-function chainToPrisma(file: string, seen = new Set<string>(), trail: string[] = []): string[] | null {
-  if (file === PRISMA_MODULE) return [...trail, file]
-  if (seen.has(file)) return null
-  seen.add(file)
-  for (const spec of runtimeImports(file)) {
-    const target = resolveSpecifier(spec, file)
-    if (!target) continue
-    const found = chainToPrisma(target, seen, [...trail, file])
-    if (found) return found
+/**
+ * For every file that can reach prisma, the next file on its shortest route there.
+ *
+ * Built ONCE for the whole tree: read each file's imports a single time, then walk
+ * backwards from prisma breadth-first. The earlier shape walked forwards from every
+ * client component with a fresh visited set, re-reading the same files hundreds of
+ * times over - about twenty seconds on a full module set, four times the default
+ * test timeout, so the guard failed on time rather than on anything it found.
+ */
+function routesToPrisma(roots: string[]): Map<string, string | null> {
+  const importers = new Map<string, Set<string>>()
+  const visited = new Set<string>()
+  const stack = [...roots]
+  while (stack.length > 0) {
+    const file = stack.pop()!
+    if (visited.has(file)) continue
+    visited.add(file)
+    for (const spec of runtimeImports(file)) {
+      const target = resolveSpecifier(spec, file)
+      if (!target) continue
+      let into = importers.get(target)
+      if (!into) importers.set(target, (into = new Set()))
+      into.add(file)
+      if (!visited.has(target)) stack.push(target)
+    }
   }
-  return null
+
+  const next = new Map<string, string | null>([[PRISMA_MODULE, null]])
+  const queue = [PRISMA_MODULE]
+  for (let i = 0; i < queue.length; i++) {
+    const target = queue[i]!
+    for (const importer of importers.get(target) ?? []) {
+      if (next.has(importer)) continue
+      next.set(importer, target)
+      queue.push(importer)
+    }
+  }
+  return next
+}
+
+/** The shortest import chain from `file` to prisma, or null if it cannot reach it. */
+function chainToPrisma(file: string, next: Map<string, string | null>): string[] | null {
+  if (!next.has(file)) return null
+  const chain: string[] = []
+  for (let at: string | null | undefined = file; at; at = next.get(at)) chain.push(at)
+  return chain
 }
 
 function isClientComponent(file: string): boolean {
   // The directive must be the first statement, so only the opening lines matter.
-  const head = readFileSync(file, 'utf8').split('\n').slice(0, 5).join('\n')
+  const head = source(file).split('\n').slice(0, 5).join('\n')
   return /^\s*['"]use client['"]/m.test(head)
 }
 
@@ -123,10 +166,11 @@ describe('client bundle', () => {
     // A guard that silently scanned nothing would pass forever.
     expect(files.length).toBeGreaterThan(0)
 
+    const next = routesToPrisma(files)
     const offenders: string[] = []
     for (const file of files) {
       if (!isClientComponent(file)) continue
-      const chain = chainToPrisma(file)
+      const chain = chainToPrisma(file, next)
       if (chain) offenders.push(chain.map(rel).join('\n     -> '))
     }
 
