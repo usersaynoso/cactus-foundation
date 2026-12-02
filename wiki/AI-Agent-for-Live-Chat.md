@@ -61,17 +61,18 @@ Plain abuse, keyboard-mashing, a pile of links, the same message three times in 
 
 ## Setting it up
 
-1. Install the module.
-2. **Assistant** tab: paste an OpenAI key (or set `OPENAI_API_KEY` on the site's hosting), choose the name, business name, language, any extra instructions and the **email signature** that ends every note of a chat it emails (plain text or pasted HTML; it starts with the phone assistant's where that has one). The box warns about instructions that clash with the built-in rules. A site with the AI Call Answering module can press **Copy from phone assistant** to bring its business name, instructions, key and sending address across once; after that the two are independent.
+1. Install the module. It needs the **[AI](AI)** module, which holds the OpenAI key.
+2. Put the OpenAI key in **Settings → AI → API keys** (or set `OPENAI_API_KEY` on the site's hosting). A key the site already had here, or in AI Call Answering, is copied across when AI is installed. Then, on the **Assistant** tab, which shows whether a key is set and links to AI settings, choose the name, business name, language, any extra instructions and the **email signature** that ends every note of a chat it emails (plain text or pasted HTML; it starts with the phone assistant's where that has one). The box warns about instructions that clash with the built-in rules. A site with the AI Call Answering module can press **Copy from phone assistant** to bring its business name, instructions and sending address across once (the key is not copied: it is in AI settings already); after that the two are independent.
 3. Choose who its emails come from.
 4. Set the mode to **Staff only**, try it, then **On**.
 
 ## Environment variables
 
+`OPENAI_API_KEY` is now read by the [AI](AI) module, not this one. A variable you already set keeps working.
+
 | Name | Required | What for |
 | --- | --- | --- |
 | `ENCRYPTION_KEY` | yes | Keeps a pasted OpenAI key encrypted |
-| `OPENAI_API_KEY` | no | The OpenAI key instead of pasting one; wins over a pasted key |
 | `CRON_SECRET` | no | Protects the two-minute hand-over sweep and the Monday unanswered notice |
 
 ## For developers

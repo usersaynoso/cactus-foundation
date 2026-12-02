@@ -3,7 +3,7 @@
     {
       "name": "shop",
       "repoUrl": "https://github.com/cactus-foundation-modules/shop",
-      "version": "v0.1.554"
+      "version": "v0.1.561"
     },
     {
       "name": "address-lookup-for-shop",
@@ -13,7 +13,7 @@
     {
       "name": "shop-variations",
       "repoUrl": "https://github.com/cactus-foundation-modules/shop-variations",
-      "version": "v0.1.211"
+      "version": "v0.1.214"
     },
     {
       "name": "product-addons-for-shop",
@@ -28,12 +28,12 @@
     {
       "name": "google-shopping-for-shop",
       "repoUrl": "https://github.com/cactus-foundation-modules/google-shopping-for-shop",
-      "version": "v0.1.36"
+      "version": "v0.1.38"
     },
     {
       "name": "chatgpt-product-feed-for-shop",
       "repoUrl": "https://github.com/cactus-foundation-modules/ChatGPT-Product-Feed-for-Shop",
-      "version": "v0.1.0"
+      "version": "v0.1.4"
     },
     {
       "name": "stock-import-for-shop",
@@ -43,7 +43,7 @@
     {
       "name": "product-3d-views-for-shop",
       "repoUrl": "https://github.com/cactus-foundation-modules/product-3d-views-for-shop",
-      "version": "v0.1.116"
+      "version": "v0.1.121"
     },
     {
       "name": "product-downloads-for-shop",
@@ -53,7 +53,7 @@
     {
       "name": "filters-for-shop",
       "repoUrl": "https://github.com/cactus-foundation-modules/filters-for-shop",
-      "version": "v0.1.69"
+      "version": "v0.1.70"
     },
     {
       "name": "product-attributes-for-shop",
@@ -83,7 +83,7 @@
     {
       "name": "advanced-shipping-for-shop",
       "repoUrl": "https://github.com/cactus-foundation-modules/advanced-shipping-for-shop",
-      "version": "v0.1.64"
+      "version": "v0.1.66"
     },
     {
       "name": "quote-for-shop",
@@ -158,7 +158,7 @@
     {
       "name": "uk-bookkeeping",
       "repoUrl": "https://github.com/cactus-foundation-modules/uk-bookkeeping",
-      "version": "v0.2.63"
+      "version": "v0.2.65"
     },
     {
       "name": "google-tag",
@@ -173,17 +173,22 @@
     {
       "name": "purchase-orders",
       "repoUrl": "https://github.com/cactus-foundation-modules/purchase-orders",
-      "version": "v0.1.67"
+      "version": "v0.1.68"
     },
     {
       "name": "unified-inbox",
       "repoUrl": "https://github.com/cactus-foundation-modules/unified-inbox",
-      "version": "v0.1.162"
+      "version": "v0.1.165"
     },
     {
       "name": "google-ai-studio",
       "repoUrl": "https://github.com/cactus-foundation-modules/google-ai-studio",
       "version": "v0.1.6"
+    },
+    {
+      "name": "ai",
+      "repoUrl": "https://github.com/cactus-foundation-modules/AI",
+      "version": "v0.1.0"
     },
     {
       "name": "social-hub",
@@ -198,7 +203,7 @@
     {
       "name": "ai-call-answering",
       "repoUrl": "https://github.com/cactus-foundation-modules/AI-Call-Answering",
-      "version": "v0.1.34"
+      "version": "v0.1.39"
     },
     {
       "name": "analytics",
@@ -208,7 +213,7 @@
     {
       "name": "ai-agent-for-live-chat",
       "repoUrl": "https://github.com/cactus-foundation-modules/AI-Agent-for-Live-Chat",
-      "version": "v0.1.9"
+      "version": "v0.1.15"
     }
   ]
 }

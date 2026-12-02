@@ -236,7 +236,7 @@ Between them the two platforms cover the field: iPhones and iPads use Apple's ow
 
 ## Making product photographs from your model
 
-If you also have the [Google AI Studio](Google-AI-Studio) module, your 3D models can do a second job:
+If you also have the [AI](AI) module (or the older [Google AI Studio](Google-AI-Studio) one it replaces), your 3D models can do a second job:
 posing for photographs.
 
 Open a product's **Images** tab, scroll to **AI photo creation**, and press **From 3D models**. The
@@ -392,4 +392,4 @@ If it is a GLB and it looks right when you open it on your own computer, the sit
 
 ---
 
-**Wiki:** [Home](Home) · [Shop](Shop) · [Shop Variations](Shop-variations) · [Product Attributes](Product-attributes) · [Google AI Studio](Google-AI-Studio) · [Managing media](Managing-media) · [Modules](Modules)
+**Wiki:** [Home](Home) · [Shop](Shop) · [Shop Variations](Shop-variations) · [Product Attributes](Product-attributes) · [AI](AI) · [Managing media](Managing-media) · [Modules](Modules)

@@ -48,7 +48,8 @@ If you manage a Cactus site and want to know how to use it, start here:
 | [Reply Catcher](Reply-catcher) | Threading real-mailbox replies back into the contact form inbox |
 | [Twilio](Twilio) | Call forwarding for your Twilio numbers and sign-in codes by text message |
 | [Gemini Watermark Remover](Gemini-Watermark-Remover) | Retired - no longer available to install |
-| [Google AI Studio](Google-AI-Studio) | One Google AI Studio key, and the site can make pictures for you - starting with product photographs built from the ones you already have |
+| [AI](AI) | Every AI key in one place (Google, OpenAI, Claude, ElevenLabs), plus product photographs made from the ones you already have, suggested replies, and a spelling and grammar check on outgoing email |
+| [Google AI Studio](Google-AI-Studio) | Retired - replaced by AI, which does everything it did |
 | [Google Tag](Google-Tag) | Measuring what your site achieves: visitor numbers in Google Analytics, and orders counted against the adverts that earned them, all behind your cookie banner |
 | [Google Reviews](Google-Reviews) | Your Google reviews on your own site, pulled in daily: a sliding carousel, grid, wall of quotes, ticker or rating badge, with low ratings hidden if you like |
 | [Analytics](Analytics) | Who visits, where they came from (every utm tag included), and which visits ended in an order - counted on your own site, behind your cookie banner |

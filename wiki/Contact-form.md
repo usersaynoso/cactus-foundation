@@ -114,7 +114,7 @@ When you reply from the inbox, your visitor gets an ordinary email. If they repl
 
 ### Getting a first draft written for you
 
-With the [Google AI Studio](Google-AI-Studio) module installed and a key pasted into it, there is a
+With the [AI](AI) module installed and a key for its writing provider saved in **Settings → AI**, there is a
 **Suggest reply** button under the writing box.
 
 Press it and the enquiry - and every reply on it since - goes off and comes back as three drafts.

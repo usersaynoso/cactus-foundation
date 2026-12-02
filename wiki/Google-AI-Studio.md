@@ -1,5 +1,16 @@
 # Google AI Studio
 
+> **This module is retired. It has been replaced by [AI](AI).** AI does everything described on this page (product photos, Suggest reply) and holds every other AI key as well. This page is kept only for sites that still have the old module installed.
+>
+> **To move over:**
+>
+> 1. Install **AI** from **Modules**. Your Google key and settings are copied across as it installs.
+> 2. Open **Settings → AI → API keys** and check the keys arrived.
+> 3. Check the AI photo section and the Suggest reply button are working.
+> 4. Uninstall **Google AI Studio** from **Modules**.
+>
+> The full walkthrough is in [AI](AI#moving-over-from-google-ai-studio).
+
 One key from Google, and your site can make pictures for you and draft your replies.
 
 This module holds the key and nothing else does. It uses it for two things:

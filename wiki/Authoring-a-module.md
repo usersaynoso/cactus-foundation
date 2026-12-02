@@ -1159,7 +1159,7 @@ gallery is ignored, so a sender may repeat itself harmlessly.
 It is a plain window `CustomEvent` (`'cactus-shop-product-gallery-add'`, detail `{ images }`) rather
 than a hook, and that is the point of it. A contribution to
 `shop.product-editor-media-sections` renders inside the shop's own tab, but the contributing module
-may have **no dependency on shop at all** - `google-ai-studio` works on a site with no shop, so it
+may have **no dependency on shop at all** - `ai` works on a site with no shop, so it
 cannot have a static `import` of `@/modules/shop/...` anywhere in its graph, because that path does
 not exist at build time on an install without one. Such a module dispatches the event itself, from
 a documented name, and imports nothing.
@@ -1178,14 +1178,14 @@ probe for the host's **tables** rather than its module row, and read across with
 ### A point between two modules that do not know each other
 
 The same seam runs between two peers, neither of which depends on the other. The worked example is
-`google-ai-studio.reference-image-sources`: `google-ai-studio` wants extra reference pictures for its
+`ai.reference-image-sources`: `ai` wants extra reference pictures for its
 AI photo panel, `product-3d-views-for-shop` can produce them by capturing stills off a product's 3D
 model, and **neither module has a `requiresModules` entry for the other**. Either can be released
 first, and each is perfectly useful without the other installed.
 
 Three parts, and each one is doing a job:
 
-1. **The host declares the point and resolves it on the server.** `google-ai-studio`'s section
+1. **The host declares the point and resolves it on the server.** `ai`'s section
    component reads the installed modules from `prisma.module`, matches manifest `extensionPoints`
    entries on the point name, honours each entry's `permission`, and looks the components up in
    `moduleExtensionPointComponents`. The resolved elements are then passed **down into its own client
@@ -1204,9 +1204,33 @@ Three parts, and each one is doing a job:
    (`'cactus-ai-reference-image'`, detail `{ dataUrl, label }`), taken by `preventDefault()`, so a
    producer whose host is too old to listen says so instead of appearing to work.
 
+The `ai` module (which replaced `google-ai-studio`) still reads the old `google-ai-studio.reference-image-sources` name as well as its own, so a contributor that has not been updated yet keeps working. A new contributor should name `ai.reference-image-sources`.
+
 Mount contributions **lazily** where they are expensive. The 3D picker stands up a WebGL context and
 downloads a model; the panel keeps it unmounted until the owner presses the button that asks for it.
 The node itself costs nothing sitting in a prop - React builds nothing until it is rendered.
+
+### A server-only service point: `ai.proofreader`
+
+The `ai` module also publishes a point of its own that other modules call rather than render: `ai.proofreader`, declared `serverOnly: true` because it reads a decrypted API key. `unified-inbox` calls it from its `/proofread` route when somebody presses Send. The entry in the manifest:
+
+```json
+{ "point": "ai.proofreader", "id": "ai", "serverOnly": true, "import": "./lib/proofreader", "component": "aiProofreader" }
+```
+
+The published object has this shape (`lib/proofreader.ts`):
+
+```ts
+type AiProofreader = {
+  label: string
+  /** Cheap by contract: two reads of the module's own tables, no call to any provider. */
+  isEnabled(): Promise<boolean>
+  /** Throws an Error whose message is plain English a person can read. */
+  proofread(input: { text: string; subject?: string | null }): Promise<{ suggestions: ProofreadSuggestion[] }>
+}
+```
+
+A caller resolves the point on the server, takes the first entry whose `isEnabled()` is true, and treats **any** thrown error as "carry on without a check": a spelling check must never be able to stop a message leaving. Suggestions come back already validated - one whose `original` is not an exact piece of the text, one that changes nothing, and duplicates are dropped before the caller sees them. The consumer holds no code of the publisher and the publisher none of the consumer's, so either can be absent.
 
 ### Replacing a part rather than adding to one
 

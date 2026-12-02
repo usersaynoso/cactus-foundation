@@ -243,7 +243,8 @@ Switching between **Reply** and **Reply to all** on the message's own menu refil
 
 ### Getting a first draft written for you
 
-With the [Google AI Studio](Google-AI-Studio) module installed and a key pasted into it, there is a
+With the [AI](AI) module installed and a key for its writing provider (Google, OpenAI or Claude) saved in
+**Settings → AI**, there is a
 **Suggest reply** button under the writing box.
 
 Press it and the conversation - everything on it, including the internal notes you and your
@@ -268,6 +269,24 @@ count as speaking to the customer, so it stays a follow-up.
 never seen, so a draft can know the chair is the last one in stock without telling them you said so.
 
 **No button?** No key, or no module. Nothing is sent anywhere until you press it.
+
+### A spelling and grammar check before an email goes
+
+When the [AI](AI) module is installed and its writing provider has a key, pressing **Send** on an email first has the AI read it over for spelling and grammar. It covers new messages, replies, forwards and **Send later**.
+
+A small window says it is checking. **If it finds nothing, the email goes straight out** with no extra click. If it finds something, the window lists each change - your words as written, struck through, then the suggested ones and a short reason - with a tick box on each:
+
+- **Apply and send** puts the ticked changes into the email, then sends it.
+- **Send as written** sends it exactly as you wrote it.
+- **Back to editing** sends nothing and leaves the email exactly as it was.
+
+**It never stops an email going.** If the check fails or takes more than about twenty-five seconds, the window says so in plain words and offers **Send anyway** or **Back to editing**. Nothing you wrote is changed unless you press **Apply and send**.
+
+It checks email only, and only what you typed. Internal notes, live chat, texts, WhatsApp, the signature and the earlier messages quoted underneath are never checked.
+
+It is switched on and off in the AI module's settings (**Settings → AI → Writing**), where the instructions it follows - for instance which spelling to use - can be edited too. With the AI module missing, or the check switched off, Send behaves exactly as it always did, with no window and no wait.
+
+For developers: the composer asks `GET /api/m/unified-inbox/proofread` once whether a check exists (no AI call behind it), and `POST` to the same address does the check. Both need the `unifiedinbox.reply` permission. The module reaches the check through the AI module's server-only `ai.proofreader` extension point and knows nothing of which provider answered.
 
 ### Making it look like something
 
@@ -1714,7 +1733,6 @@ Said out loud rather than left to be discovered:
 - **Two people replying at the same time** is not handled. Nothing warns you that a colleague is typing an answer to the same conversation.
 - **Labels** of your own. Status, assignee and the inbox itself are what there is.
 - **Live incoming text messages.** Texts appear on the hourly check.
-- **Suggested replies.** Nothing here writes anything for you.
 
 ---
 

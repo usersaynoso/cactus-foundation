@@ -833,7 +833,7 @@ Three functions, and which one to call matters:
 
 **The UI half is core's too.** `components/admin/ReplySuggestions.tsx` is the button, the three drafts and the tick/cross, and it deliberately owns none of the writing box: clicking a draft calls `onPreview(text)` and the cross calls `onPreview(null)`, so a host with a contentEditable box, a markdown box or a plain textarea each keeps its own. The host stashes what was there on the **first** preview and puts it back on `null`, which is what makes flicking between three drafts and then changing your mind restore what somebody actually wrote.
 
-Set `serverOnly: true` on the entry: a suggester reads a decrypted API key. `google-ai-studio` publishes the only one today (`lib/reply-suggestions.ts`); `unified-inbox` and `contact-form` consume it, each from a route of its own that turns its own messages into plain words.
+Set `serverOnly: true` on the entry: a suggester reads a decrypted API key. `ai` publishes the only one today (`lib/reply-suggestions.ts`, routed through whichever writing provider the owner chose; it replaced the retired `google-ai-studio`); `unified-inbox` and `contact-form` consume it, each from a route of its own that turns its own messages into plain words.
 
 ### The outgoing email log
 

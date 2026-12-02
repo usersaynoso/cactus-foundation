@@ -3,7 +3,7 @@
 AI Call Answering puts a voice assistant on your phone line. It answers calls on the Twilio numbers you choose, talks to the caller in a natural [ElevenLabs](https://elevenlabs.io) voice, and writes up every call in the unified inbox.
 
 - Settings: **Settings → AI Call Answering**, with sub-tabs **Assistant**, **Phone numbers** and **Calls**.
-- Needs the **Twilio**, **Shop** and **Unified Inbox** modules, and an ElevenLabs API key.
+- Needs the **Twilio**, **Shop**, **Unified Inbox** and **[AI](AI)** modules, and an ElevenLabs API key (kept in AI's settings).
 - Module repository: [AI-Call-Answering](https://github.com/cactus-foundation-modules/AI-Call-Answering).
 
 ## What the assistant does
@@ -31,10 +31,12 @@ It cannot change, cancel or refund an order, take payment, or promise delivery t
 
 ## Setting it up
 
-1. **Assistant** tab: paste your ElevenLabs API key (or set `ELEVENLABS_API_KEY` on the hosting), pick a voice, type your business name, and press **Set up the assistant**. That creates the agent, its five tools and the post-call webhook on ElevenLabs. Press it again after changing the voice, model or wording; the tab says when settings have changed since the last setup.
+1. **Keys first.** The ElevenLabs key (and any spare keys) now live in the **AI** module, under **Settings → AI → API keys**, or in `ELEVENLABS_API_KEY` on the hosting. If the site already had them here, they were copied across when AI was installed. The **Assistant** tab shows whether a key is set and links to AI settings. Then, on the **Assistant** tab, pick a voice, type your business name, and press **Set up the assistant**. That creates the agent, its five tools and the post-call webhook on ElevenLabs. Press it again after changing the voice, model or wording; the tab says when settings have changed since the last setup.
 2. In the **Twilio** tab, switch on call handling (forwarding or voicemail) for the number. That is what points the number at your site. The **Phone numbers** tab warns if it has not been done.
 3. **Phone numbers** tab: tick the numbers the assistant answers. Choose **Answer every call**, or **Only when the number is shut or nothing would ring** so your own phones still ring in opening hours.
 4. Switch the assistant **on**.
+
+**Spare ElevenLabs keys** are added, removed and reordered in AI settings, not here. The phone assistant tries the next one when the one before it has run out of credit. Each spare's own set-up on ElevenLabs stays with this module and is matched to the key by its id, so reordering spares in AI loses nothing.
 
 The ElevenLabs API key needs access to Agents (read and write), Voices (read) and Workspace webhooks.
 
@@ -55,7 +57,7 @@ Audio is set to 8kHz mu-law, which is what a phone line carries, so there is no 
 The **Voice engine** setting on the Assistant tab chooses between ElevenLabs (the default) and **OpenAI GPT-Live 1**. GPT-Live listens while it talks, so a caller can cut in the way they would with a person. Behind the voice, a separate thinking model answers each question with the same rules and the same lookups as the ElevenLabs assistant.
 
 1. Set **Voice engine** to OpenAI GPT-Live 1.
-2. Paste an OpenAI **project API key** (or set `OPENAI_API_KEY` on the hosting) and the **project ID** (`proj_...`, under Settings, Project, General on platform.openai.com).
+2. Make sure there is an OpenAI **project API key** in AI settings (or `OPENAI_API_KEY` on the hosting), and paste the **project ID** (`proj_...`, under Settings, Project, General on platform.openai.com).
 3. In the same OpenAI project, under Settings, Webhooks, add an endpoint at the address the tab shows, ending `/api/m/ai-call-answering/webhooks/openai-live`, for the `live.transport.incoming` event. Paste its signing secret (`whsec_...`) into the tab.
 4. Pick a voice (Marin by default; the list has all 38 built-in voices, British and Irish first, each with a **Play** button that has GPT-Live say a line with your business name, or type a custom voice id) and a thinking model (GPT-6 Luna by default, or GPT-6 Sol for trickier questions), then **Save changes** and switch the assistant on.
 
@@ -99,6 +101,6 @@ If a call is missing from the log, check that the post-call webhook still points
 | `webhooks/post-call` | ElevenLabs delivers the transcript after hang-up, signed with HMAC-SHA256 (`ElevenLabs-Signature: t=<unix>,v0=<hex>` over `<t>.<body>`, 30 minute window). Files the call, then tells the inbox via `core.conversation-arrived`. |
 | `core.conversation-provider` | Publishes each call to the unified inbox as a `phone` conversation. |
 
-Tables: `acall_settings` (singleton; secrets encrypted), `acall_numbers`, `acall_calls`.
+Tables: `acall_settings` (singleton; secrets encrypted), `acall_numbers`, `acall_calls`, `acall_fallback_keys`. Keys: the ElevenLabs main and spare keys and the OpenAI key are read from the [AI](AI) module (`@/modules/ai/lib/keys`), never stored here. `acall_fallback_keys` now holds only each spare's per-account agent state, matched to AI's spare by id; its `api_key_encrypted` column is nullable (migration `012`). The old `fallback-keys` admin route is gone: spares are managed in AI settings.
 
 Product and order reads go straight to the shop's tables. Only ACTIVE products that are not hidden from the catalogue and not spare parts are ever returned. Shop-variations and product-attributes data is used when those modules are installed.
