@@ -181,11 +181,6 @@
       "version": "v0.1.165"
     },
     {
-      "name": "google-ai-studio",
-      "repoUrl": "https://github.com/cactus-foundation-modules/google-ai-studio",
-      "version": "v0.1.6"
-    },
-    {
       "name": "ai",
       "repoUrl": "https://github.com/cactus-foundation-modules/AI",
       "version": "v0.1.0"
