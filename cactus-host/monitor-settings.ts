@@ -42,6 +42,7 @@ export const DEFAULT_RULES: AlertRule[] = [
   { id: 'unexpected-port', name: 'Unexpected port open', enabled: true, severity: 'warning', type: 'metric', metric: 'sec.unexpected_ports', label: null, op: '>', threshold: 0.5, forSeconds: 0 },
   { id: 'smart-failing', name: 'Disk health check failing', enabled: true, severity: 'critical', type: 'metric', metric: 'smart.failing', label: null, op: '>', threshold: 0.5, forSeconds: 0 },
   { id: 'deploy-failed', name: 'Deploy failed', enabled: true, severity: 'warning', type: 'event', kinds: ['build.failed'] },
+  { id: 'build-memory', name: 'Build ran short of memory', enabled: true, severity: 'warning', type: 'event', kinds: ['build.memory'] },
   { id: 'cron-failed', name: 'Scheduled job failed', enabled: true, severity: 'warning', type: 'event', kinds: ['cron.failed'] },
   { id: 'backup-failed', name: 'Backup failed', enabled: true, severity: 'critical', type: 'event', kinds: ['backup.failed'] },
   { id: 'oom', name: 'Out of memory kill', enabled: true, severity: 'critical', type: 'event', kinds: ['oom'] },

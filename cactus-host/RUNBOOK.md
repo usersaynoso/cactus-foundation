@@ -153,8 +153,8 @@ ones worth a look:
 | `publicAddress` | none | Shown in the setup wizard's DNS step. |
 | `tls` | none | The default Cloudflare origin certificate. Without one, Caddy fetches certificates itself, which does not work behind Cloudflare's proxy. |
 | `keepReleases` | 5 | Versions kept per site for rollback, the live one included. |
-| `build.cpuQuota` | `400%` | Four cores' worth for a build, at most. |
-| `build.memoryMax` | `6G` | A build that wants more is stopped, rather than the box. |
+| `build.cpuQuota` | `400%` | Four cores' worth for a build, at most. Also sets how many page workers Next starts (`CACTUS_BUILD_CPUS`, whole cores of the quota), which is most of a build's memory. |
+| `build.memoryMax` | `6G` | A build that wants more has its biggest process killed, rather than the box suffering. The build then retries once with two page workers. The monitor warns ("Build ran short of memory") when a build has to use swap. Its memory peak is no guide: it counts page cache, so a healthy build reports a peak equal to this limit. |
 | `site.memoryMax` | `3G` | Per running site. |
 | `site.perSite` | `{}` | Per site id: `mallocArenaMax` (a whole number) and `memoryHigh` (a size below `site.memoryMax`). Example: `{"deskwell": {"mallocArenaMax": 2}}`. Run `cactus-host site refresh <id>`; a running slot picks it up at its next start, so the next update. It follows the id, so renaming a site means renaming its key here too. |
 
@@ -548,6 +548,11 @@ addresses in Settings › Server. Rules, quiet periods, how often to sample and 
 keep history are all set there too. Because nothing on a dead server can send an email, set
 an outside heartbeat (healthchecks.io or similar) in the same place: the monitor pings it
 once a minute, and it emails you when the pings stop.
+
+The "Build ran short of memory" rule reads the swap peak systemd reports when each build
+step ends, so it needs systemd 256 or newer (older versions report no peak and the rule
+stays quiet). A box whose rules were saved in Settings › Server before the rule existed
+keeps its saved list: add an event rule for `build.memory` there to get it.
 
 **Cloudflare figures** (what each site delivered to visitors, cache included) are read by
 the Oasis site from its own environment: `CLOUDFLARE_EMAIL` and `CLOUDFLARE_GLOBAL_KEY`, or

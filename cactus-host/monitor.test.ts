@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { siteCaddyFile } from './caddy.ts'
 import { MetricsStore } from './metrics-store.ts'
 import { AlertEngine, listAlerts, outbox, acknowledge, markSent } from './monitor-alerts.ts'
-import { classifyJournal, insertEvent, queryEvents, siteFromUnit, siteLineIsError } from './monitor-events.ts'
+import { classifyJournal, insertEvent, parseSystemdBytes, queryEvents, siteFromUnit, siteLineIsError } from './monitor-events.ts'
 import { nftRuleset, parseNftCounters } from './monitor-netacct.ts'
 import {
   cpuPercent, parseDiskstats, parseIoStat, parseMdstat, parseMeminfo, parseMounts, parseNetDev, parsePressure,
@@ -182,6 +182,22 @@ describe('the journal', () => {
     expect(classifyJournal(entry('sshd', 'Failed password for invalid user admin from 1.2.3.4'))?.counter?.name).toBe('sec.ssh_failed')
     expect(classifyJournal(entry('fail2ban.actions', '2026-10-30 NOTICE [sshd] Ban 1.2.3.4'))?.event?.kind).toBe('security.ban')
     expect(classifyJournal({ at: 1, unit: 'cactus-shop-b.service', identifier: 'node', priority: 6, message: 'Unhandled error in route' })?.counter).toEqual({ name: 'site.log_errors', site: 'shop' })
+  })
+
+  it('warns when a build step had to use swap, and only then', () => {
+    const consumed = (tail: string) => entry('systemd', `cactus-build-shop-mi8x2.service: Consumed 14min 3.2s CPU time over 6min wall clock time, ${tail}`)
+    expect(classifyJournal(consumed('6G memory peak, 3.9G memory swap peak.'))?.event)
+      .toMatchObject({ kind: 'build.memory', severity: 'warning', site: 'shop', title: 'shop: a build step used 3.9G of swap' })
+    expect(classifyJournal(consumed('4.1G memory peak, 12.5M memory swap peak.'))?.event?.title).toBe('shop: a build step used 12.5M of swap')
+    // A peak at the whole limit with no swap is page cache on a healthy build, not a squeeze.
+    expect(classifyJournal(consumed('10G memory peak, 0B memory swap peak.'))).toBeNull()
+    // A systemd too old to print peaks: nothing.
+    expect(classifyJournal(entry('systemd', 'cactus-build-shop-lx3k.service: Consumed 2min 1.1s CPU time.'))).toBeNull()
+    // A site's own slot is held to its own limit by a metric rule, not this.
+    expect(classifyJournal(entry('systemd', 'cactus-shop-a.service: Consumed 1h CPU time, 2.9G memory peak, 1G memory swap peak.'))).toBeNull()
+    expect(parseSystemdBytes('260.1M')).toBeCloseTo(260.1 * 1024 ** 2)
+    expect(parseSystemdBytes('0B')).toBe(0)
+    expect(parseSystemdBytes('lots')).toBeNull()
   })
 
   it('knows a site from its unit, build or slice, and a JSON log line\'s level', () => {

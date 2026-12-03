@@ -56,6 +56,22 @@ function turbopackBuildCache(): boolean {
   return process.env.CACTUS_TURBOPACK_BUILD_CACHE !== '0'
 }
 
+// How many worker processes `next build` starts for "Collecting page data" and
+// "Generating static pages". Next sizes that pool from os.cpus().length - 1, which
+// counts the machine's cores, not what the build is allowed to use. On a server
+// (cactus-host) the build runs under a systemd CPU quota of four cores on a
+// twelve-core box, so Next started eleven workers, each loading the whole server
+// bundle, and the build went over its memory ceiling and was killed mid "Generating
+// static pages" on 2026-12-03. cactus-host passes CACTUS_BUILD_CPUS from its CPU
+// quota, and scripts/next-build.mjs lowers it on the retry after an out-of-memory
+// kill. Unset (Vercel, a local build) leaves Next's own default exactly as before.
+function buildCpus(): number | undefined {
+  const raw = process.env.CACTUS_BUILD_CPUS?.trim()
+  if (!raw || !/^\d+$/.test(raw)) return undefined
+  const n = Number(raw)
+  return n >= 1 ? n : undefined
+}
+
 // Which hosting platform is building this. Netlify marks its builds with
 // NETLIFY=true but does not promise the same variable to its functions at runtime,
 // so the build-time answer is baked in here and read back by
@@ -196,6 +212,9 @@ const config: NextConfig = {
     // what actually changed is recompiled. On by default from Next 16.3, stated
     // here anyway because the value is a switch - see turbopackBuildCache().
     turbopackFileSystemCacheForBuild: turbopackBuildCache(),
+    // Only present when set, so an unset variable is Next's default and not 0 or
+    // undefined written over it - see buildCpus().
+    ...(buildCpus() ? { cpus: buildCpus() } : {}),
   },
   // draco3d ships an Emscripten glue file whose only way to find its sibling
   // `.wasm` is `readFileSync(__dirname + '/draco_decoder.wasm')`. Bundling that

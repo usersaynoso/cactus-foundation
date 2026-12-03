@@ -1,7 +1,35 @@
 import { describe, expect, it } from 'vitest'
 import { DEFAULT_CONFIG, parseConfig } from './config.ts'
 import { hostWithSite } from './testing.ts'
-import { slotUnit } from './units.ts'
+import { buildStepArgs, cpusFromQuota, slotUnit } from './units.ts'
+
+describe('build step limits', () => {
+  const argsWith = (cpuQuota: string) => {
+    const { host, site, paths } = hostWithSite()
+    const config = { ...host.config, build: { ...host.config.build, cpuQuota } }
+    return buildStepArgs(config, site, paths, '/srv/release', ['npm', 'run', 'build'])
+  }
+
+  it('sizes Next\'s worker pool from the CPU quota, not the machine', () => {
+    expect(argsWith('400%')).toContain('--setenv=CACTUS_BUILD_CPUS=4')
+    expect(argsWith('250%')).toContain('--setenv=CACTUS_BUILD_CPUS=2')
+    expect(argsWith('50%')).toContain('--setenv=CACTUS_BUILD_CPUS=1')
+  })
+
+  it('leaves Next\'s default alone when the quota is not a percentage', () => {
+    expect(argsWith('infinity').some((a) => a.startsWith('--setenv=CACTUS_BUILD_CPUS'))).toBe(false)
+    expect(cpusFromQuota('')).toBeNull()
+    expect(cpusFromQuota('4')).toBeNull()
+  })
+
+  it('keeps the unit alive after an out-of-memory kill so the build can retry', () => {
+    const args = argsWith('400%')
+    expect(args[args.indexOf('OOMPolicy=continue') - 1]).toBe('-p')
+    // Settings before the command, never passed to it.
+    expect(args.indexOf('OOMPolicy=continue')).toBeLessThan(args.indexOf('--'))
+    expect(args.indexOf('--setenv=CACTUS_BUILD_CPUS=4')).toBeLessThan(args.indexOf('--'))
+  })
+})
 
 function unitWith(perSite: unknown): string {
   const { host, site, paths } = hostWithSite()

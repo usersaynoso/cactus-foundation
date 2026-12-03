@@ -50,6 +50,10 @@ const minutesFromEnv = (name, fallback) => {
 const SILENT_LIMIT = minutesFromEnv('CACTUS_BUILD_SILENT_LIMIT_MINUTES', 10)
 // Total wall clock for one attempt, output or not.
 const TOTAL_LIMIT = minutesFromEnv('CACTUS_BUILD_TOTAL_LIMIT_MINUTES', 25)
+// Page workers for the retry after an out-of-memory kill. Two rather than one: the
+// main process is the bulk of the memory and a worker is a few hundred MB, so one
+// buys little over two and doubles the static-generation time.
+const RETRY_CPUS = 2
 
 const watchdogArmed = process.env.CACTUS_BUILD_WATCHDOG === '1'
   || (process.env.CACTUS_BUILD_WATCHDOG !== '0'
@@ -67,9 +71,10 @@ const passthroughArgs = process.argv.slice(2)
 const since = (start) => `${((Date.now() - start) / 1000).toFixed(1)}s`
 
 /**
- * One `next build`. Resolves { status, retryable } - `retryable` marks a run that
- * failed for a reason a second, colder attempt could survive (the watchdog killed
- * it, or the kernel did), which is the only outcome the caller retries.
+ * One `next build`. Resolves { status, retryable, oomKilled } - `retryable` marks a
+ * run that failed for a reason a second, colder attempt could survive (the watchdog
+ * killed it, or the kernel did), which is the only outcome the caller retries.
+ * `oomKilled` says it was the kernel, which changes what the retry turns down.
  */
 function runBuild(env, attempt) {
   return new Promise((resolve) => {
@@ -143,13 +148,13 @@ function runBuild(env, attempt) {
     }, 30_000)
     timer.unref()
 
-    const settle = (status, retryable = stalled) => {
+    const settle = (status, retryable = stalled, oomKilled = false) => {
       if (settled) return
       settled = true
       clearInterval(timer)
       process.off('SIGINT', onInt)
       process.off('SIGTERM', onTerm)
-      resolve({ status, retryable, elapsed: since(start) })
+      resolve({ status, retryable, oomKilled, elapsed: since(start) })
     }
 
     child.on('error', (err) => {
@@ -161,12 +166,16 @@ function runBuild(env, attempt) {
     // it must never become exit code 0. A signal we did not send is the kernel
     // reclaiming the memory the build asked for, which is the same class of problem
     // as a stall and gets the same cold retry.
-    child.on('close', (status, signal) => {
-      const oomKilled = status === null && signal != null && !killedByUs
+    child.on('close', (status, deathSignal) => {
+      const oomKilled = status === null && deathSignal != null && !killedByUs
       if (oomKilled) {
-        console.error(`\n[next-build] Attempt ${attempt} was killed with ${signal} - out of memory on this machine.`)
+        console.error(`\n[next-build] Attempt ${attempt} was killed with ${deathSignal} - out of memory on this machine.`)
+        // The kernel kills one process, normally `next build` itself. Its page workers
+        // are in the same process group and can outlive it, still holding the memory
+        // the retry is about to ask for, so finish the group off before going on.
+        signal('SIGKILL')
       }
-      settle(status ?? 1, stalled || oomKilled)
+      settle(status ?? 1, stalled || oomKilled, oomKilled)
     })
   })
 }
@@ -232,15 +241,31 @@ async function main() {
   // deploy now. Retrying it would only burn another attempt to print the same error.
   if (!first.retryable || !watchdogArmed) return first.status
 
-  console.error(
-    '[next-build] Retrying once with the Turbopack build cache disabled '
-    + '(CACTUS_TURBOPACK_BUILD_CACHE=0). If this retry is what gets the deploy out, set '
-    + 'that variable in the project\'s environment variables so the next build skips '
-    + 'straight to it, and see next.config.ts.'
-  )
+  // Out of memory: the likely culprit is the page workers, each of which loads the
+  // whole server bundle, so the retry runs with far fewer of them (next.config.ts,
+  // buildCpus()). The cache still goes, because a build killed mid-write can leave a
+  // half-written one behind. A stall keeps the worker count it had.
+  const retryEnv = { ...process.env, CACTUS_TURBOPACK_BUILD_CACHE: '0' }
+  if (first.oomKilled) {
+    const current = Number(process.env.CACTUS_BUILD_CPUS)
+    retryEnv.CACTUS_BUILD_CPUS = String(Number.isInteger(current) && current >= 1 ? Math.min(current, RETRY_CPUS) : RETRY_CPUS)
+    console.error(
+      `[next-build] Retrying once with ${retryEnv.CACTUS_BUILD_CPUS} page worker(s) (CACTUS_BUILD_CPUS) and the `
+      + 'Turbopack build cache disabled (CACTUS_TURBOPACK_BUILD_CACHE=0). If this retry is what gets '
+      + 'the deploy out, the build machine is short of memory for this site: give the build more '
+      + 'memory, or set CACTUS_BUILD_CPUS lower in the site\'s environment so every build starts there.'
+    )
+  } else {
+    console.error(
+      '[next-build] Retrying once with the Turbopack build cache disabled '
+      + '(CACTUS_TURBOPACK_BUILD_CACHE=0). If this retry is what gets the deploy out, set '
+      + 'that variable in the site\'s environment variables so the next build skips '
+      + 'straight to it, and see next.config.ts.'
+    )
+  }
   await clearTurbopackCache()
 
-  const second = await runBuild({ ...process.env, CACTUS_TURBOPACK_BUILD_CACHE: '0' }, 2)
+  const second = await runBuild(retryEnv, 2)
 
   if (second.status === 0) {
     console.log(`[next-build] next build finished in ${second.elapsed} on the second attempt.`)

@@ -101,6 +101,31 @@ export function siteLineIsError(message: string): boolean {
   return SITE_ERROR.test(message)
 }
 
+const SYSTEMD_UNITS: Record<string, number> = { B: 1, K: 1024, M: 1024 ** 2, G: 1024 ** 3, T: 1024 ** 4, P: 1024 ** 5 }
+
+/** A size as systemd prints it ("6G", "3.9G", "260.1M", "0B"), in bytes. */
+export function parseSystemdBytes(text: string): number | null {
+  const match = /^(\d+(?:\.\d+)?)([BKMGTP])$/.exec(text)
+  return match ? Number(match[1]) * (SYSTEMD_UNITS[match[2] as string] as number) : null
+}
+
+/**
+ * How much swap a build step used, when it used any, read from the line systemd
+ * writes when the unit ends: "Consumed 9min CPU time, 5.9G memory peak, 1.2G memory
+ * swap peak." (systemd 256 and later; older versions print no peaks and this finds
+ * nothing). Swap is the only honest signal here. The memory peak includes page
+ * cache, so a perfectly healthy build reports a peak equal to its whole limit
+ * (measured: "10G memory peak" against MemoryMax=10G, no swap), whereas swap only
+ * happens when the cgroup is genuinely short. Caught here, a squeeze is a warning a
+ * deploy or two before it becomes an out-of-memory kill.
+ */
+function buildSwapUsed(rest: string): string | null {
+  if (!/^Consumed /.test(rest)) return null
+  const swapText = /(\d+(?:\.\d+)?[BKMGTP]) memory swap peak/.exec(rest)?.[1] ?? null
+  const swap = swapText ? parseSystemdBytes(swapText) : null
+  return swap !== null && swap > 0 ? swapText : null
+}
+
 export function classifyJournal(e: JournalEntry): Classified | null {
   const m = e.message
   const ev = (kind: string, severity: EventSeverity, title: string, site: string | null = null, detail: string | null = null): NewEvent =>
@@ -134,6 +159,12 @@ export function classifyJournal(e: JournalEntry): Classified | null {
     if (!unitMatch) return null
     const [, unit, rest] = unitMatch as unknown as [string, string, string]
     const site = siteFromUnit(unit)
+    if (unit.startsWith('cactus-build-')) {
+      const swap = buildSwapUsed(rest)
+      if (swap) {
+        return { event: ev('build.memory', 'warning', `${site ? `${site}: ` : ''}a build step used ${swap} of swap`, site, rest) }
+      }
+    }
     if (unit.startsWith('cactus-postgres-backup') && /Failed with result/.test(rest)) {
       return { event: ev('backup.failed', 'error', 'The nightly database backup failed', null, rest) }
     }

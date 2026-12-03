@@ -417,6 +417,7 @@ This table lists every environment variable Cactus recognises. Variables marked 
 | `CACTUS_BUILD_WATCHDOG` | No | Set to `0` to switch off the safety net that gives up on a stuck deploy and retries it, or `1` to switch it on when working locally. On by default wherever the site is actually deployed. |
 | `CACTUS_BUILD_SILENT_LIMIT_MINUTES` | No | How many minutes a deploy may go without saying anything before it is treated as stuck rather than slow, and retried. Defaults to `10`. |
 | `CACTUS_BUILD_TOTAL_LIMIT_MINUTES` | No | How many minutes any single deploy attempt gets in total before it is treated as stuck and retried. Defaults to `25`. |
+| `CACTUS_BUILD_CPUS` | No | How many helper processes a deploy starts while it prepares your pages. Each one needs a fair slice of memory, so fewer is gentler on a small machine and a little slower. Left unset, it is one fewer than the machine's processor count. A server set up with Cactus's own hosting sets it for you from the build's processor allowance, and a deploy that runs out of memory retries with two. |
 | `CACTUS_IGNORE_LOCAL_MODULES` | No | Developers only. `1` makes the module generators ignore a local `modules.local.json` and wire exactly what `modules.json` lists. Set for you during every build; nothing to set on a live site. See [Running locally](Running-locally#developing-a-module-that-is-not-in-modulesjson). |
 
 ---
