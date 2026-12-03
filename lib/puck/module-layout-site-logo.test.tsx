@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, vi, beforeAll } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { getModuleLayoutPuckConfig } from '@/lib/puck/config'
 
@@ -34,15 +34,20 @@ describe('the Site Logo block reaches document layouts', () => {
     expect((config.categories as Record<string, { components: string[] }>).site?.components).toContain('SiteLogo')
   })
 
-  // Twenty seconds rather than the default five. Nearly all of this test is one
-  // dynamic import of config.rsc - the published render path for every block in
-  // every installed module - which measures 1.9s on an idle machine and several
-  // times that when the whole suite is running files in parallel around it. It
-  // was timing out on some full runs and passing on others, which is the worst
-  // kind of red: nothing wrong with the code, and no way to tell that from a
-  // glance at the result.
+  // Nearly all the cost of this block is one dynamic import of config.rsc - the
+  // published render path for every block in every installed module - which
+  // measures 1.9s on an idle machine and 12s or more cold, several times that
+  // when the whole suite is running files in parallel around it. It used to be
+  // charged to whichever render test ran first, which then sat near its timeout
+  // and failed on some full runs and passed on others. Imported once here, with
+  // a hook timeout sized for a loaded machine, the tests themselves are
+  // near-instant and the cold import is nobody's test case.
+  let getModuleLayoutPuckRscConfig: typeof import('@/lib/puck/config.rsc').getModuleLayoutPuckRscConfig
+  beforeAll(async () => {
+    ;({ getModuleLayoutPuckRscConfig } = await import('@/lib/puck/config.rsc'))
+  }, 120_000)
+
   it.each(DOCUMENT_LAYOUTS)('%s renders it with the site\'s own logo', async (layoutType) => {
-    const { getModuleLayoutPuckRscConfig } = await import('@/lib/puck/config.rsc')
     const components = getModuleLayoutPuckRscConfig(layoutType).components as Record<string, { render: (p: unknown) => unknown } | undefined>
     const def = components.SiteLogo
     if (!def) throw new Error(`${layoutType} does not register SiteLogo on the published render path`)
@@ -53,5 +58,5 @@ describe('the Site Logo block reaches document layouts', () => {
     const resolved = await element.type(element.props)
     const html = renderToStaticMarkup(resolved)
     expect(html).toContain('https://media.example.com/logo.svg')
-  }, 20_000)
+  })
 })
