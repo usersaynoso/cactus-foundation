@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { siteCaddyFile } from './caddy.ts'
 import { MetricsStore } from './metrics-store.ts'
 import { AlertEngine, listAlerts, outbox, acknowledge, markSent } from './monitor-alerts.ts'
-import { classifyJournal, insertEvent, parseSystemdBytes, queryEvents, siteFromUnit, siteLineIsError } from './monitor-events.ts'
+import { backupSucceededSince, classifyJournal, insertEvent, parseSystemdBytes, queryEvents, siteFromUnit, siteLineIsError } from './monitor-events.ts'
 import { nftRuleset, parseNftCounters } from './monitor-netacct.ts'
 import {
   cpuPercent, parseDiskstats, parseIoStat, parseMdstat, parseMeminfo, parseMounts, parseNetDev, parsePressure,
@@ -182,6 +182,21 @@ describe('the journal', () => {
     expect(classifyJournal(entry('sshd', 'Failed password for invalid user admin from 1.2.3.4'))?.counter?.name).toBe('sec.ssh_failed')
     expect(classifyJournal(entry('fail2ban.actions', '2026-10-30 NOTICE [sshd] Ban 1.2.3.4'))?.event?.kind).toBe('security.ban')
     expect(classifyJournal({ at: 1, unit: 'cactus-shop-b.service', identifier: 'node', priority: 6, message: 'Unhandled error in route' })?.counter).toEqual({ name: 'site.log_errors', site: 'shop' })
+  })
+
+  it('records a clean backup run, so a backup alert can see it came right', () => {
+    expect(classifyJournal(entry('systemd', 'cactus-postgres-backup.service: Deactivated successfully.'))?.event)
+      .toMatchObject({ kind: 'backup.ok', severity: 'info', site: null })
+    // The timer and other units finishing are not backups.
+    expect(classifyJournal(entry('systemd', 'cactus-postgres-backup.timer: Deactivated successfully.'))).toBeNull()
+    expect(classifyJournal(entry('systemd', 'cactus-shop-a.service: Deactivated successfully.'))).toBeNull()
+
+    const db = new MetricsStore(tempDb()).db
+    insertEvent(db, { at: 100, kind: 'backup.ok', severity: 'info', site: null, title: 'finished', detail: null })
+    expect(backupSucceededSince(db, 50)).toBe(true)
+    // A good run from before the failure does not resolve it.
+    expect(backupSucceededSince(db, 100)).toBe(false)
+    expect(backupSucceededSince(db, 200)).toBe(false)
   })
 
   it('warns when a build step had to use swap, and only then', () => {

@@ -21,7 +21,7 @@ import { join } from 'node:path'
 import type { Host } from './host.ts'
 import { AlertEngine, counts as alertCounts, type AlertContext } from './monitor-alerts.ts'
 import { cronRecoveredSince } from './cron-log.ts'
-import { classifyJournal, hostHistoryEvents, insertEvent, JournalFollower, type NewEvent } from './monitor-events.ts'
+import { backupSucceededSince, classifyJournal, hostHistoryEvents, insertEvent, JournalFollower, type NewEvent } from './monitor-events.ts'
 import { NetAccounting } from './monitor-netacct.ts'
 import { PostgresCollector } from './monitor-postgres.ts'
 import {
@@ -215,10 +215,15 @@ export class Monitor {
       now, settings, deploying,
       siteName: (id) => names.get(id) ?? id,
       describe: (metric, label) => this.describeMetric(metric, label),
-      // Only the cron log can say a failure has come right, so only a rule made purely of
-      // cron failures resolves itself; any other kind in the rule keeps it waiting.
-      recovered: (kinds, site, startedAt) => site !== null && kinds.length > 0 && kinds.every((k) => k === 'cron.failed')
-        && names.has(site) && cronRecoveredSince(this.host.config, site, startedAt),
+      // Only the cron log can say a cron failure has come right, and only a later good run
+      // can say a backup has, so only a rule made purely of one of those kinds resolves
+      // itself; any other kind in the rule keeps it waiting.
+      recovered: (kinds, site, startedAt) => {
+        if (kinds.length === 0) return false
+        if (kinds.every((k) => k === 'backup.failed')) return backupSucceededSince(this.store.db, startedAt)
+        return site !== null && kinds.every((k) => k === 'cron.failed')
+          && names.has(site) && cronRecoveredSince(this.host.config, site, startedAt)
+      },
     }
   }
 

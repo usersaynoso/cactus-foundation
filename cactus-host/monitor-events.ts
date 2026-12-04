@@ -23,6 +23,11 @@ export function insertEvent(db: DatabaseSync, e: NewEvent): void {
     .run(e.at, e.kind, e.severity, e.site, e.title.slice(0, 300), e.detail ? e.detail.slice(0, 4000) : null)
 }
 
+/** Whether a nightly backup has finished cleanly since `since`, so its failure alert can resolve. */
+export function backupSucceededSince(db: DatabaseSync, since: number): boolean {
+  return db.prepare("SELECT 1 FROM events WHERE kind = 'backup.ok' AND at > ? LIMIT 1").get(since) !== undefined
+}
+
 export function queryEvents(db: DatabaseSync, q: { from: number; to: number; site?: string | null; kinds?: string[]; limit?: number; afterId?: number }): MonitorEvent[] {
   const where = ['at >= ?', 'at <= ?']
   const params: SQLInputValue[] = [q.from, q.to]
@@ -167,6 +172,10 @@ export function classifyJournal(e: JournalEntry): Classified | null {
     }
     if (unit.startsWith('cactus-postgres-backup') && /Failed with result/.test(rest)) {
       return { event: ev('backup.failed', 'error', 'The nightly database backup failed', null, rest) }
+    }
+    // Recorded so a backup alert can see the next good run and resolve itself.
+    if (unit === 'cactus-postgres-backup.service' && /^Deactivated successfully/.test(rest)) {
+      return { event: ev('backup.ok', 'info', 'The nightly database backup finished', null, rest) }
     }
     // A deploy stops the old slot with SIGTERM and systemd force-stops it once the grace
     // period runs out, which it reports as "Failed with result 'timeout'". That is a slow
