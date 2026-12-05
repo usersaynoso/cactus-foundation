@@ -20,12 +20,22 @@ export type TemplateOverride = {
   isActive: boolean
 }
 
-/** `{{#if flag}}…{{/if}}` - one conditional, matching what the shop templates
- * already used before they moved in here. `flag` must be the literal string
- * 'true' in vars for the block to survive. */
+/** `{{#if flag}}…{{/if}}`, optionally `{{#if flag}}…{{else}}…{{/if}}`. `flag`
+ * must be the literal string 'true' in vars for the first half to survive;
+ * anything else keeps the `{{else}}` half, or nothing when there is none.
+ *
+ * The else exists because a flag only ever says one thing. The dispatch email
+ * told a customer "delivery is booked for Monday" and then, unconditionally,
+ * that the date they ordered with was only a "by" date and the day would be
+ * confirmed later - there was no way to say "only when no day is booked".
+ *
+ * Still not nestable: the first `{{/if}}` closes the block. */
 export function applyConditionals(template: string, vars: Record<string, string>): string {
   return template.replace(/\{\{#if (\w+)\}\}([\s\S]*?)\{\{\/if\}\}/g, (_, key: string, inner: string) => {
-    return vars[key] === 'true' ? inner : ''
+    const split = inner.indexOf('{{else}}')
+    const whenTrue = split === -1 ? inner : inner.slice(0, split)
+    const whenFalse = split === -1 ? '' : inner.slice(split + '{{else}}'.length)
+    return vars[key] === 'true' ? whenTrue : whenFalse
   })
 }
 
@@ -163,7 +173,13 @@ export function htmlToPlainText(html: string): string {
       },
     )
 
-  const stripped = withLinks.replace(/<[^>]*>/g, ' ')
+  // Inline formatting sits inside a sentence, so it goes without a trace:
+  // turning `<strong>Monday</strong>.` into a space left "Monday ." in every
+  // dispatch email's text part. Everything else still becomes a space, so two
+  // table cells or a stray block element never run their words together.
+  const stripped = withLinks
+    .replace(/<\s*\/?\s*(strong|b|em|i|u|s|span|small|sup|sub|mark|code|abbr)\b[^>]*>/gi, '')
+    .replace(/<[^>]*>/g, ' ')
 
   return decodeEntities(stripped)
     // Tabs and stray carriage returns collapse; newlines are load-bearing here.

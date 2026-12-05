@@ -12,7 +12,29 @@ vi.mock('@/lib/db/prisma', () => ({
   },
 }))
 
-const { previewEmailTemplate, sampleValueFor } = await import('@/lib/email/render')
+const { applyConditionals, previewEmailTemplate, sampleValueFor } = await import('@/lib/email/render')
+
+describe('applyConditionals', () => {
+  it('keeps the block when the flag is true and drops it otherwise', () => {
+    expect(applyConditionals('a{{#if hasX}}b{{/if}}c', { hasX: 'true' })).toBe('abc')
+    expect(applyConditionals('a{{#if hasX}}b{{/if}}c', { hasX: 'false' })).toBe('ac')
+    expect(applyConditionals('a{{#if hasX}}b{{/if}}c', {})).toBe('ac')
+  })
+
+  // The dispatch email said "delivery is booked for Monday" and then, with no
+  // way to make it conditional, that the order date was only a "by" date.
+  it('takes the else half when the flag is not true', () => {
+    const t = '{{#if hasDeliveryDay}}Booked for Monday.{{else}}The date is a "by" date.{{/if}}'
+    expect(applyConditionals(t, { hasDeliveryDay: 'true' })).toBe('Booked for Monday.')
+    expect(applyConditionals(t, { hasDeliveryDay: 'false' })).toBe('The date is a "by" date.')
+    expect(applyConditionals(t, {})).toBe('The date is a "by" date.')
+  })
+
+  it('keeps each block to its own else', () => {
+    const t = '{{#if hasA}}A{{else}}not A{{/if}} {{#if hasB}}B{{/if}} {{#if hasC}}C{{else}}not C{{/if}}'
+    expect(applyConditionals(t, { hasA: 'true', hasC: 'false' })).toBe('A  not C')
+  })
+})
 
 describe('previewEmailTemplate', () => {
   it('shows the real site name in the subject and the body', async () => {
@@ -98,6 +120,24 @@ describe('the plain-text alternative', () => {
     )
     expect(rendered.text).toContain('Bloggs & Sons')
     expect(rendered.text).not.toContain('&amp;')
+  })
+
+  it('leaves no space where bold text meets the full stop after it', async () => {
+    const rendered = await previewEmailTemplate(
+      'member.verify-email',
+      { bodyHtml: '<p>Delivery is booked for <strong>{{siteName}}</strong>.</p>' },
+      { siteName: 'Monday 7th of December' },
+    )
+    expect(rendered.text).toBe('Delivery is booked for Monday 7th of December.')
+  })
+
+  it('still keeps table cells apart', async () => {
+    const rendered = await previewEmailTemplate(
+      'member.verify-email',
+      { bodyHtml: '<table><tr><td>Desk</td><td>1</td></tr></table>' },
+      {},
+    )
+    expect(rendered.text).toBe('Desk 1')
   })
 
   it('keeps paragraphs apart rather than running them into one line', async () => {
