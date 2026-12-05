@@ -1393,6 +1393,19 @@ your history later.
 the fact and locks the entries exactly as if it had gone from here, which keeps
 your books honest even if production access never arrives.
 
+**Paid it?** Open the filed return and press **Mark as paid** (or **Mark refund
+as received** when HMRC owed you). It asks which of your accounts the money went
+from (or came into) and on what day, then does two things at once: it marks the
+return paid, and it records the payment as an entry to HMRC on the "VAT paid to
+or refunded by HMRC" category, for exactly the box 5 figure that was filed. You
+never type the amount. The entry needs no receipt, and it reconciles against the
+bank line like any other. This works whether the return went from here or
+somewhere else, and on a return HMRC already reports as paid (HMRC saying so puts
+nothing in your books, so the button reads **Record the payment** there). Each
+return can be marked once; if you delete the entry later, the return stays paid
+and the button comes back so you can record it again. The date cannot be in the
+future, nor inside a return that has already been finalised or filed.
+
 ---
 
 ## 13. Fixing a mistake
