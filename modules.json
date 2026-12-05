@@ -3,7 +3,7 @@
     {
       "name": "shop",
       "repoUrl": "https://github.com/cactus-foundation-modules/shop",
-      "version": "v0.1.561"
+      "version": "v0.1.570"
     },
     {
       "name": "address-lookup-for-shop",
@@ -13,7 +13,7 @@
     {
       "name": "shop-variations",
       "repoUrl": "https://github.com/cactus-foundation-modules/shop-variations",
-      "version": "v0.1.214"
+      "version": "v0.1.218"
     },
     {
       "name": "product-addons-for-shop",
@@ -43,7 +43,7 @@
     {
       "name": "product-3d-views-for-shop",
       "repoUrl": "https://github.com/cactus-foundation-modules/product-3d-views-for-shop",
-      "version": "v0.1.121"
+      "version": "v0.1.125"
     },
     {
       "name": "product-downloads-for-shop",
@@ -83,7 +83,7 @@
     {
       "name": "advanced-shipping-for-shop",
       "repoUrl": "https://github.com/cactus-foundation-modules/advanced-shipping-for-shop",
-      "version": "v0.1.66"
+      "version": "v0.1.68"
     },
     {
       "name": "quote-for-shop",
@@ -153,7 +153,7 @@
     {
       "name": "chat",
       "repoUrl": "https://github.com/cactus-foundation-modules/live-chat",
-      "version": "v0.1.32"
+      "version": "v0.1.33"
     },
     {
       "name": "uk-bookkeeping",
@@ -173,17 +173,17 @@
     {
       "name": "purchase-orders",
       "repoUrl": "https://github.com/cactus-foundation-modules/purchase-orders",
-      "version": "v0.1.68"
+      "version": "v0.1.69"
     },
     {
       "name": "unified-inbox",
       "repoUrl": "https://github.com/cactus-foundation-modules/unified-inbox",
-      "version": "v0.1.165"
+      "version": "v0.1.166"
     },
     {
       "name": "ai",
       "repoUrl": "https://github.com/cactus-foundation-modules/AI",
-      "version": "v0.1.0"
+      "version": "v0.1.1"
     },
     {
       "name": "social-hub",

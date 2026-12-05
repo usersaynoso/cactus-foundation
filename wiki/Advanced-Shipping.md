@@ -250,6 +250,17 @@ add a new one.
 If a product falls under no service at all, it shows no delivery estimate - by
 design, not by accident.
 
+**Dates as estimates.** A service whose day depends on somebody else - a maker's
+own lorry, say - can tick **Show dates as estimates**. Its dates then read
+"Estimated by Friday" rather than "Arrives by Friday", on the product page, in the
+basket, at checkout and on the order. The order emails are told as well: an order
+holding any line on such a service fills `{{hasEstimatedDates}}`, so if you have
+reworded the confirmation, payment received or dispatch emails you can stop
+calling that date a "by" date:
+`{{#if hasEstimatedDates}}Your delivery date is an estimate, and we will confirm the day with you.{{else}}The date shown is a "by" date.{{/if}}`.
+Orders placed before this arrived never carry the flag, so they keep the plain
+wording.
+
 In the basket each option spells out when it would arrive right there in its own
 label - "Standard Delivery by Monday (included)", "Express Delivery by Monday
 (+£4.95)" - so a shopper can weigh the dates against the prices without having
@@ -324,6 +335,10 @@ Advanced Shipping handles that on its own, with nothing to switch on:
   confirming an authorised payment has cleared - every line is re-dated from that
   day and reads as a proper date again. The confirmation email only goes out at
   that point anyway, so it carries the real date rather than a stale one.
+  Where the order lists its lines under a date heading, the heading moves with
+  them: an unpaid order groups its lines by lead time ("5 working days from when
+  your payment reaches us"), and once paid each line sits under its new date,
+  never the one quoted at the checkout.
 
 The lead time honours the service the shopper actually bought, so an express or
 full-installation line keeps its own timing. Pre-order lines are left as dates

@@ -30,6 +30,25 @@ describe('applyConditionals', () => {
     expect(applyConditionals(t, {})).toBe('The date is a "by" date.')
   })
 
+  it('settles a block inside another, each with its own else', () => {
+    const t = '{{#if hasDay}}Booked.{{else}}{{#if hasEstimate}}An estimate.{{else}}A "by" date.{{/if}}{{/if}}'
+    expect(applyConditionals(t, { hasDay: 'true', hasEstimate: 'true' })).toBe('Booked.')
+    expect(applyConditionals(t, { hasDay: 'false', hasEstimate: 'true' })).toBe('An estimate.')
+    expect(applyConditionals(t, { hasDay: 'false', hasEstimate: 'false' })).toBe('A "by" date.')
+  })
+
+  it('nests in the true half too, and three deep', () => {
+    const t = '{{#if a}}A{{#if b}}B{{#if c}}C{{else}}c{{/if}}{{else}}b{{/if}}{{else}}a{{/if}}'
+    expect(applyConditionals(t, { a: 'true', b: 'true', c: 'true' })).toBe('ABC')
+    expect(applyConditionals(t, { a: 'true', b: 'true' })).toBe('ABc')
+    expect(applyConditionals(t, { a: 'true' })).toBe('Ab')
+    expect(applyConditionals(t, {})).toBe('a')
+  })
+
+  it('leaves an unclosed block alone rather than eating the email', () => {
+    expect(applyConditionals('x {{#if a}}y', { a: 'true' })).toBe('x {{#if a}}y')
+  })
+
   it('keeps each block to its own else', () => {
     const t = '{{#if hasA}}A{{else}}not A{{/if}} {{#if hasB}}B{{/if}} {{#if hasC}}C{{else}}not C{{/if}}'
     expect(applyConditionals(t, { hasA: 'true', hasC: 'false' })).toBe('A  not C')

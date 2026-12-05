@@ -29,14 +29,26 @@ export type TemplateOverride = {
  * that the date they ordered with was only a "by" date and the day would be
  * confirmed later - there was no way to say "only when no day is booked".
  *
- * Still not nestable: the first `{{/if}}` closes the block. */
+ * Blocks nest. The innermost blocks (those with no `{{#if` inside them) are
+ * settled first, over and over until none are left, so by the time an outer
+ * block is looked at its only `{{else}}` is its own. Nesting is what lets a
+ * dispatch email say "booked for Monday", or failing that "this is an
+ * estimate", or failing that "this is a 'by' date" - three cases from two
+ * flags. Unbalanced markers are left as they are, as they always were. */
+const INNERMOST_IF = /\{\{#if (\w+)\}\}((?:(?!\{\{#if \w+\}\})[\s\S])*?)\{\{\/if\}\}/g
+
 export function applyConditionals(template: string, vars: Record<string, string>): string {
-  return template.replace(/\{\{#if (\w+)\}\}([\s\S]*?)\{\{\/if\}\}/g, (_, key: string, inner: string) => {
-    const split = inner.indexOf('{{else}}')
-    const whenTrue = split === -1 ? inner : inner.slice(0, split)
-    const whenFalse = split === -1 ? '' : inner.slice(split + '{{else}}'.length)
-    return vars[key] === 'true' ? whenTrue : whenFalse
-  })
+  let out = template
+  for (;;) {
+    const next = out.replace(INNERMOST_IF, (_, key: string, inner: string) => {
+      const split = inner.indexOf('{{else}}')
+      const whenTrue = split === -1 ? inner : inner.slice(0, split)
+      const whenFalse = split === -1 ? '' : inner.slice(split + '{{else}}'.length)
+      return vars[key] === 'true' ? whenTrue : whenFalse
+    })
+    if (next === out) return out
+    out = next
+  }
 }
 
 export async function getTemplateOverride(key: string): Promise<TemplateOverride | null> {
