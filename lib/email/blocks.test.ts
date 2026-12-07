@@ -77,6 +77,53 @@ describe('email block HTML', () => {
     expect(shell).toContain('role="presentation"')
   })
 
+  describe('EmailImage alignment', () => {
+    // A narrow image is the case that broke: a display:block img ignores
+    // text-align, so the old wrapper left every one of them flush left.
+    const narrow = { src: 'https://cdn.example.com/a.png', alt: 'Chair', width: 400 }
+
+    it('centres by default, on the cell, the table attribute and the table margin', () => {
+      const html = EMAIL_BLOCK_HTML.EmailImage(narrow, ctx)
+      expect(html).toContain('<td align="center" style="padding:12px 24px;text-align:center;">')
+      expect(html).toContain('align="center" style="border-collapse:collapse;margin:0 auto;"')
+      expect(html).toContain('<td align="center" style="padding:0;"><img')
+      expect(html).toContain('style="display:block;')
+    })
+
+    it('pushes left with the right-hand margin taking the slack', () => {
+      const html = EMAIL_BLOCK_HTML.EmailImage({ ...narrow, align: 'left' }, ctx)
+      expect(html).toContain('<td align="left" style="padding:12px 24px;text-align:left;">')
+      expect(html).toContain('align="left" style="border-collapse:collapse;margin:0 auto 0 0;"')
+      expect(html).not.toContain('align="center"')
+    })
+
+    it('pushes right with the left-hand margin taking the slack', () => {
+      const html = EMAIL_BLOCK_HTML.EmailImage({ ...narrow, align: 'right' }, ctx)
+      expect(html).toContain('<td align="right" style="padding:12px 24px;text-align:right;">')
+      expect(html).toContain('align="right" style="border-collapse:collapse;margin:0 0 0 auto;"')
+      expect(html).not.toContain('align="center"')
+    })
+
+    it('treats an unknown align as centre', () => {
+      const html = EMAIL_BLOCK_HTML.EmailImage({ ...narrow, align: 'middle' }, ctx)
+      expect(html).toContain('margin:0 auto;')
+    })
+
+    it('writes a height attribute only when one is given', () => {
+      expect(EMAIL_BLOCK_HTML.EmailImage(narrow, ctx)).not.toContain('height="')
+      const html = EMAIL_BLOCK_HTML.EmailImage({ ...narrow, height: 300 }, ctx)
+      expect(html).toContain('width="400" height="300"')
+      expect(html).toContain('height:auto;')
+    })
+
+    it('keeps a full-width image at full width inside the aligned table', () => {
+      const html = EMAIL_BLOCK_HTML.EmailImage({ ...narrow, width: 552, href: 'https://example.com' }, ctx)
+      expect(html).toContain('width="552"')
+      expect(html).toContain('max-width:100%;width:552px;height:auto;')
+      expect(html).toContain('<a href="https://example.com" style="display:block;"><img')
+    })
+  })
+
   it('collapses an unknown merge tag rather than leaving braces in an inbox', () => {
     expect(interpolate('Hi {{nope}}!', ctx.vars, true)).toBe('Hi !')
   })

@@ -217,6 +217,7 @@ const components = {
       href: { type: 'text' as const, label: 'Links to' },
       alt: { type: 'text' as const, label: 'Alt text' },
       width: { type: 'number' as const, label: 'Width (px)', min: 40, max: 800 },
+      height: { type: 'number' as const, label: 'Height (px, blank to leave out - helps Outlook)', min: 0, max: 2000 },
       radius: { type: 'number' as const, label: 'Corner rounding (px)', min: 0, max: 40 },
       align: alignField,
       ...paddingFields,

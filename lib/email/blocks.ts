@@ -223,11 +223,26 @@ export const EMAIL_BLOCK_HTML: Record<EmailBlockName, BlockRenderer> = {
     if (!src) return ''
     const alt = escapeHtml(str(props, 'alt'))
     const width = num(props, 'width', 520)
+    // Optional. When set it goes on as an attribute, which Outlook desktop uses
+    // to reserve the space before the image loads (and which spam scorers like
+    // to see); the inline height:auto still keeps the ratio once max-width
+    // shrinks the image on a phone.
+    const height = num(props, 'height', 0)
     const radius = num(props, 'radius', 0)
     const href = safeUrl(interpolate(str(props, 'href'), ctx.vars, false))
-    const img = `<img src="${escapeHtml(src)}" alt="${alt}" width="${width}" style="display:block;border:0;outline:none;max-width:100%;width:${width}px;height:auto;${radius ? `border-radius:${radius}px;` : ''}" />`
-    const inner = href ? `<a href="${escapeHtml(href)}">${img}</a>` : img
-    return cell(`<div style="text-align:${align(props, 'align', 'center')};">${inner}</div>`, paddingStyle(props))
+    const img = `<img src="${escapeHtml(src)}" alt="${alt}" width="${width}"${height > 0 ? ` height="${height}"` : ''} style="display:block;border:0;outline:none;max-width:100%;width:${width}px;height:auto;${radius ? `border-radius:${radius}px;` : ''}" />`
+    const inner = href ? `<a href="${escapeHtml(href)}" style="display:block;">${img}</a>` : img
+    // The img has to stay display:block (no stray gap under it in Gmail and
+    // Outlook), and a block ignores text-align - so the image sits in its own
+    // shrink-to-fit table and the TABLE is aligned. Three mechanisms at once,
+    // because no one of them is honoured everywhere: align on the outer td and
+    // on the table (Outlook's Word engine, old Gmail), and margin auto on the
+    // table (Apple Mail, Gmail, every modern client). The table holds nothing
+    // else, so align="left|right" floating it has nothing to wrap round.
+    const a = align(props, 'align', 'center')
+    const margin = a === 'center' ? '0 auto' : a === 'right' ? '0 0 0 auto' : '0 auto 0 0'
+    const table = `<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="${a}" style="border-collapse:collapse;margin:${margin};"><tr><td align="${a}" style="padding:0;">${inner}</td></tr></table>`
+    return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;width:100%;"><tr><td align="${a}" style="${paddingStyle(props)}text-align:${a};">${table}</td></tr></table>`
   },
 
   EmailDivider: (props, ctx) => {
