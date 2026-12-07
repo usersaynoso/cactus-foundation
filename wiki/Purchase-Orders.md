@@ -733,13 +733,38 @@ nothing stops the rest of the order being raised.
 Raising them needs `purchase-orders.create`, and the panel is only there at all
 for somebody who can see purchasing.
 
+### One purchase order per delivery date
+
+**Settings → Purchase Orders → Automation → One purchase order per delivery
+date.** Off until you switch it on.
+
+Off, everything a customer bought from one supplier goes on one purchase order,
+whatever date each item was promised for. On, that supplier's lines are split by
+the date the delivery service promised the customer at checkout: a desk due on
+the 9th and a chair and pedestal due on the 15th become two drafts, the desk on
+one and the other two on the other. Each draft carries its date as its
+**Wanted by**, at the top of the sheet the supplier reads, so there is no
+working out which line is wanted when.
+
+Each draft is priced on its own: the delivery money follows its lines onto
+their own order, and a supplier's sale surcharge is checked against each order
+separately, because that is what the supplier will be invoicing. Lines with no
+promised date (an order converted from a quote, or a site without delivery
+dates) share one draft of their own, after the dated ones.
+
+The Purchasing panel shows the split before you press anything, with each
+draft's date beside the supplier's name. It applies to the button and to drafts
+made the moment a customer pays alike, and only to orders raised from the moment
+it is switched on; nothing already raised is touched.
+
 ### Having it drafted the moment they pay
 
 **Settings → Purchase Orders → Buying for customer orders.** Off until you switch
 it on, and off is how every site starts.
 
 With it on, the drafts are typed for you the instant the money lands - the same
-drafts the button would have made, one per supplier, going straight to the
+drafts the button would have made, one per supplier (or per supplier and
+delivery date, with the setting above), going straight to the
 customer's address, priced the same way. It makes no difference how they paid:
 card, PayPal, Square, bank transfer you cleared by hand yourself, or an order
 that came to nothing and needed no payment at all.
