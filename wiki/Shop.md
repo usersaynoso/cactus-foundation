@@ -322,6 +322,16 @@ It behaves like any other tag otherwise: it has its own page listing everything 
 
 If you've switched sale prices off altogether under **Shop → Settings**, nothing is on offer, so the tag's page is empty and no badges appear.
 
+### Old category links forward to the new address
+
+A category's web address (`/shop/categories/office-chairs`) is saved in other people's bookmarks and in search results, so changing it should not leave a dead link behind.
+
+- **Rename a category and regenerate its address:** the old address forwards to the new one on its own. Nothing to do.
+- **Delete a category:** after you confirm, you are asked **Redirect the old link?** Type another category's web address (`meeting-room-chairs`) or any page on your site starting with `/` (`/shop/collections/cantilever-chairs`). The deleted category, and every sub-category that went with it, then forwards there for good. Click Cancel on that box to delete without a redirect, in which case the old address answers "not found" as before.
+- **Merging two categories** is a delete with a redirect: move the products across, delete the empty one, and point its old link at the one that survived.
+
+The forward is permanent (search engines are told the page has moved, and pass the old page's standing on to the new one) and keeps anything after the `?`, so a filtered or paged link lands on the same cut of the new shelf. A category that still exists always wins over a forwarding address with the same name.
+
 ### Sub-categories
 
 **Shop → Categories** lets you nest categories as deeply as you like - Homeware → Kitchenware → Mugs → Travel Mugs, and on as far as makes sense for your shop. Each category shows as a row in a tidy indented tree, with a little number next to its name telling you how many products are filed directly in it:
@@ -1323,6 +1333,8 @@ Four things are true of it that are not true of a return. There is no window, be
 **Putting the link in your emails.** Your order emails can carry a link straight to that form: `{{reportIssueUrl}}` opens the customer's own order page with the report already open, so "something not right?" is one click rather than a hunt for the right button. Wrap it in `{{#if hasReportIssueUrl}} ... {{/if}}` like any other optional line - it fills itself in on the emails sent after something has left you (dispatched, part-dispatched, completed, delivery booked, and both replacement emails), and it empties itself on a shop that has reports switched off, taking the whole line with it. Somebody following it who has to prove their postcode first still lands on the open form, rather than on the order page with the thing they clicked for shut.
 
 **Not asking for a review on an order that went badly.** If your **Order completed** email asks for a Google review (or any other kind), wrap that paragraph - and anything else that only makes sense on a happy order, a P.S. with the link again, say - in `{{#if hasReviewRequest}} ... {{/if}}`. Every order asks by default. On an order where asking for five stars would be pouring salt in it, untick **Ask for a review in the completion email** under **Status** on the order's own page; it saves the moment you untick it, so it still counts if the order then completes itself when the courier reports it delivered. The rest of the completion email, invoice and all, goes out as normal. The same flag works in the completion text message, for anyone who put a review link in that. It is not offered on a replacement, whose last email is its own and asks for nothing.
+
+**Instructions on the completion email.** With the Product Downloads module installed, any download marked **Instructions** on a product's Downloads tab is attached to the customer's **Order completed** email, alongside the invoice. Variations pick up their main listing's files, the same file is never sent twice, and the attachments stop at 10 MB in total (anything past that stays on the product page). Three merge tags let the wording follow suit: `{{#if hasInstructions}} ... {{/if}}` for text that only belongs when something is attached, `{{#if hasNoInstructions}} ... {{/if}}` for text that only belongs when nothing is, and `{{instructionsList}}`, a list of the attached files' names. Both `{{#if}}` blocks work in the subject line too. The built-in wording already uses them; **if you have rewritten your Order completed email, add them yourself** in Settings → Emails, or the files will still go but the email will not mention them.
 
 The report lands in the same queue with its photographs on it, and the buttons read **Putting it right** and **Turn it down** rather than approve and decline, because nobody approves a broken table. Refunding is still offered if that is how you'd rather settle it.
 

@@ -966,6 +966,14 @@ The other end of `shop.order-paid`. Told once when an order is marked **Complete
 
 An observer is `(event: { orderId, orderNumber }) => Promise<void> | void`: plain strings, no shop types, for the same reason as order-paid. Every observer is try/caught and the gather is caught too. An order that goes Completed, back to Shipped and Completed again is announced twice, so an observer must be safe to run twice, and (as with order-paid) a hook is not a guarantee: pair it with a sweep. `purchase-orders`' `purchaseOrdersOrderCompletedObserver` is the worked example; it reads a cached off-by-default flag first and returns, and its nightly sweep catches the supplier bill that arrives after the order completed.
 
+### Sending a file with an order email: `shop.order-email-attachments`
+
+For a module that has a document the customer wants at a particular moment in their order - the assembly instructions for what they bought, on the email saying it has all arrived. `modules/shop/lib/order-email-attachments.ts` asks every provider before each order status email goes, and the attachments go out beside shop's own invoice.
+
+A provider is `(request: { trigger, orderId, orderNumber, productIds }) => { attachments, vars? } | null`. `productIds` is every product on the order with each variation's parent listing added, because files are attached to the listing an owner edits, not to the hidden variation row the basket line points at. The provider decides which emails it cares about from `trigger` and returns null for the rest. `vars` are merge values folded into the email, so the wording can change when something is attached.
+
+Two rules. Every merge value a provider fills must be declared in the template's `mergeTags` AND given a resting value in `RESTING_VARS` in that file, so the email reads correctly on a shop without the module (the template engine has `{{#if}}` and nothing else, hence pairs like `hasInstructions` / `hasNoInstructions`). And keep the payload modest: mail providers cap a whole message, and an email that bounces for weight loses the order news along with the file. Every provider is try/caught, so one failing costs only its own attachment. `product-downloads-for-shop`'s `productDownloadsOrderEmailAttachments` is the worked example: Instructions files on the completion email, 10 MB at most.
+
 ### Being told the delivery details changed: `shop.order-delivery-changed`
 
 For a module that keeps its own copy of where an order is going - a drop-ship purchase order is the first. Told when staff save a changed delivery address (the phone number lives on it) or changed delivery instructions on an order: `modules/shop/lib/order-delivery-hooks.ts`, fired from the admin order PATCH route only where something actually differed.
