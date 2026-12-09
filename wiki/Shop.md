@@ -991,6 +991,8 @@ On a product with variations it works per choice. Pick a size and colour that ar
 
 Alerts that come due because stock returned some other way - an overnight stock import, say, rather than you typing it in - are swept up and sent every half hour. The emails link straight to the product with the right choice already picked.
 
+**Seeing who is waiting.** **Shop → Product questions** has a **Back in stock** filter beside Waiting, Answered, Binned and All, with the number still waiting on its button. It lists each request with what they're waiting for (the exact choice, on a product with options), their email, when they asked and when they were told. **Still waiting** is the default view, with **Everyone** beside it for the ones already emailed. On **Shop → Products**, a product with people waiting shows "N waiting", which opens the same list for just that product. There's nothing to action: each person is emailed automatically when what they asked for comes back.
+
 ---
 
 ## Where a stock figure came from
