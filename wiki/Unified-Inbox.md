@@ -39,6 +39,8 @@ Start a form on one tab, wander off to another and come back, and what you had t
 
 Open somebody from **Users** and their page lists every email conversation with them, newest first: subject, the last line, which inbox it is in, how many messages, and whether it is open, snoozed or done, with a dot on anything unread. Click one to go straight to it in the inbox. A conversation counts as theirs when it is filed against a contact who has their email address, or when it was simply sent to or from that address. You only see the ones you could open in the inbox anyway - a conversation in an address you have not been given stays out of the list. Anybody without permission to view the inbox doesn't see the list at all. The newest 50 are shown; past that there is a link to search the inbox for the rest.
 
+A conversation merged across two addresses counts as being in both, the same as it does in the inbox, so it shows here if you can read either of them.
+
 ## Mail accounts and inboxes are two different things
 
 This is the one idea worth getting straight, because everything else follows from it.
@@ -324,6 +326,8 @@ The phone goes halfway through a reply, and until now that cost you the reply. N
 
 **A reply is listed under the subject it will go out with.** Unless you change the subject line, a reply borrows the subject of the email it answers - **Re: Pro forma invoice**, say - and that is what its row in Drafts and Scheduled now says, rather than "(no subject)". Change the subject in the box and the row says that instead.
 
+**And under who it is going to.** A reply you have not typed an address into goes to whoever wrote the message you are answering, so its row says **Reply to** that address rather than a vague "A reply", and a colleague reading it on the conversation sees the same. A forward takes nobody from the conversation, so one with no recipient says **No recipient yet**, and setting it to go out later is refused until you say who it is for - better told now than finding out at nine tomorrow that it never left.
+
 **Opening one takes you straight to it.** Click a draft or scheduled reply, or open a conversation that has one of yours on it, and the page lands on the writing box with your reply in it, not at the top of the conversation with forty messages to scroll past.
 
 **It is only there while there is something in it.** Nothing half-written, no Drafts row: an empty folder is a place you can only ever go and be disappointed by, and being able to write from an address is not a reason to be shown one. It appears the moment a box puts itself down and goes again once the last one has been sent or thrown away - except while you are standing in it, so emptying the folder does not pull the list out from under you.
@@ -432,6 +436,8 @@ Only a real message counts. An out-of-office or a bounce is the mail system talk
 **Sent** is a tab beside Drafts, and it is one row per message that has left, newest first, across every address you are allowed to read. Not one row per conversation: a thread you have answered four times is four things you sent, and "did that quote actually go, and when" is a question about the message rather than about the conversation it sits in.
 
 Each row says who it went to, what it was about, which of your addresses it left as and who here wrote it. Where the site is watching for it, what became of it is on the row too - on its way, opened, or never arrived (see [Finding out what happened after you pressed Send](#finding-out-what-happened-after-you-pressed-send)). Clicking one opens the conversation it belongs to, which is where the answer to it will turn up.
+
+**Clicking a row opens the conversation on that message**, not at the top of the thread or on whatever arrived last. The same goes for a search result, which opens on the newest message that matched, and for a colleague asking you to look at something, which opens on the note they left.
 
 Replies sent from here, messages written from here, and your other modules' automatic post that goes out as one of your inboxes all appear. So does anything you sent to a colleague at another of your own addresses, even though it is sitting in their inbox as post for them. Internal notes do not: nobody was sent one.
 
