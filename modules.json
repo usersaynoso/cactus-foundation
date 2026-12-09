@@ -3,7 +3,7 @@
     {
       "name": "shop",
       "repoUrl": "https://github.com/cactus-foundation-modules/shop",
-      "version": "v0.1.573"
+      "version": "v0.1.577"
     },
     {
       "name": "address-lookup-for-shop",
@@ -48,7 +48,7 @@
     {
       "name": "product-downloads-for-shop",
       "repoUrl": "https://github.com/cactus-foundation-modules/product-downloads-for-shop",
-      "version": "v0.1.10"
+      "version": "v0.1.12"
     },
     {
       "name": "filters-for-shop",
@@ -178,7 +178,7 @@
     {
       "name": "unified-inbox",
       "repoUrl": "https://github.com/cactus-foundation-modules/unified-inbox",
-      "version": "v0.1.166"
+      "version": "v0.1.167"
     },
     {
       "name": "ai",

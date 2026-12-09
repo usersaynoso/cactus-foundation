@@ -50,6 +50,21 @@ If your file offers both `Quantity` and `FreeStock`, pick the one that means "av
 to sell right now". `Quantity` is usually everything on the shelf including the stock
 already promised to somebody else.
 
+There is a third, optional one:
+
+- **Column with the date it is next due in.** Default `DueDate`. When the file has it,
+  each sold-out product gets the supplier's date as its "Expected back in stock" date,
+  which the shop then shows on the product page. Dates are read day first, the British
+  way (`13/08/2026`), and `2026-08-13` works too.
+
+Only lines the supplier has **none** of get a date. Suppliers tend to date their next
+delivery whether or not the shelf is empty - in one real feed, nine in ten dated lines
+were comfortably in stock - and "expected back on Friday" is an odd thing to say about
+something you can buy today. So an in-stock line clears any date it had, a sold-out line
+with no date clears it too, and a date the reader cannot make sense of leaves things as
+they were. If your supplier never sends dates, empty the box and the column is ignored
+altogether; the Test button tells you if the column you named is not in the file.
+
 ### 3. Press Test this file
 
 This is the bit worth not skipping.
@@ -167,6 +182,8 @@ A product's count is matched by SKU, ignoring capitals and surrounding spaces. I
 product listing has variations, each variation carries its own SKU and each is matched
 and updated in its own right - a chair whose black version is in stock and whose grey
 version is not ends up saying exactly that.
+
+Due dates follow the same rule: only a date that actually changed is written.
 
 ## How the figures are read
 

@@ -975,6 +975,22 @@ When a product is out of stock, visitors can leave their email address to be not
 
 This now holds however the stock came back, not only when you typed it into the product editor. If another part of your site puts stock back on the shelf - a delivery booked in through the Purchase Orders module, say - the people waiting are told just the same. They used to be told only when the change came from the product page, which meant the one case where stock reappeared quietly was the one where somebody was actually waiting for it.
 
+### Sold out, where the basket button was
+
+On a sold-out product page, the space that normally holds the quantity box and **Add to basket** now says so plainly: an "Out of stock" heading, the day it's expected back if you've given one ("Expected back in stock on Tuesday the 15th of December"), and the email box for the alert. Nobody has to scroll down looking for a separate form.
+
+On a product with variations it works per choice. Pick a size and colour that are in stock and the basket button is there as usual; pick one that has sold out and the panel takes its place, with that choice's own date. Someone who signs up is told when *that* choice comes back, not when any old version of the product does.
+
+**Where the date comes from.** Each product (and each variation) has an **Expected back in stock** date. On a product it sits on the Stock tab, shown when you're tracking stock and not taking orders once it runs out. On variations there's a **Due back** column in the variations grid. It's also a column in the product spreadsheet import and export, and the [stock import](Stock-Imports) can fill it in from your supplier's file. A date that has already passed is never shown, so a forgotten one quietly retires itself rather than promising a delivery from last August.
+
+**Settings → Shop → General → Sold-out products** decides how it all looks:
+
+- **Show the expected date** - on by default.
+- **Show the email box where the basket button was** - on by default. Turn it off and the panel shows just the heading and date, and the separate back-in-stock block (if your page layout has one) carries on as before. Turn it on and that separate block steps aside on product pages, so nobody is offered the same form twice.
+- The heading, the date line (`{date}` is where the day goes), the invitation, the hint inside the email box, the button and the thank-you message are all yours to reword.
+
+Alerts that come due because stock returned some other way - an overnight stock import, say, rather than you typing it in - are swept up and sent every half hour. The emails link straight to the product with the right choice already picked.
+
 ---
 
 ## Where a stock figure came from
