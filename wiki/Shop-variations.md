@@ -181,9 +181,9 @@ On the product page the customer sees a single box with the extra's name beside 
 
 #### A tick box with a choice behind it
 
-Sometimes the extra comes in more than one flavour - a power module in white or black, say - but only one can be had. Give the option a *without* value plus each flavour (`No Module, White, Black`) and pick **Tick box**. Customers then see a single **Add Power Data Module** box (the option's own name after "Add"). Left unticked, they get *No Module*. Ticked, White and Black appear underneath, with their pictures if they had them, and one must be chosen before it goes in the basket. Unticking puts *No Module* back.
+Sometimes the extra comes in more than one flavour - a power module in white or black, say - but only one can be had. Give the option a *without* value plus each flavour (`No Module, White, Black`) and pick **Tick box**. Customers then see a tick box for each flavour, White and Black, with their pictures if they had them, and can tick one at most: ticking Black unticks White. Left alone, they get *No Module*, and unticking the one they ticked puts *No Module* back. The *without* value never gets a box of its own, since an empty row already says it.
 
-Where the combination chosen above doesn't come with the extra, the box can't be ticked and says why; where every remaining variation carries it, the box arrives ticked and stays that way. Give a tick box no *without* value at all and the product page quietly shows ordinary pills until you've tidied it up.
+Where the combination chosen above doesn't come with a flavour, its box can't be ticked and says why; where every remaining variation carries the extra, one of the boxes has to be ticked before it goes in the basket, and once ticked it can be swapped for another flavour but not cleared. Give a tick box no *without* value at all and the product page quietly shows ordinary pills until you've tidied it up.
 
 ### RAL colours
 
@@ -193,18 +193,18 @@ These are your **suggested colours**: the handful you'd like most customers to p
 
 Tick **Add a Custom RAL choice at the end** and a seventh chip, **Custom RAL**, sits after them. Choosing it opens a panel with two ways to name any other RAL Classic colour:
 
-- a box to type the code straight off their chart, which shows the colour and its name the moment it recognises one, and says so plainly if it doesn't;
-- the whole chart, a family at a time (yellows, reds, greys and so on), to click through for anyone who hasn't got a code in hand.
+- the whole chart, a family at a time, for browsing. Each family's button is edged in one of its own colours (the Yellows button is yellow, the Blues blue), and no family is open to begin with: the customer picks one, and only then do its colours appear;
+- underneath, a box to type the code straight off their chart, which shows the colour and its name the moment it recognises one, and says so plainly if it doesn't.
 
 Your suggested colours are left off the chart and refused in the box, so nobody pays the custom price for a colour you already sell at the normal one. The add to basket button stays locked until a colour is actually chosen, and the colour then goes on the basket line, the order, the invoice and the emails as, say, "Frame colour: RAL 5015 Sky blue (custom)".
 
-**Custom RAL** is a value like any other, so it gets variations of its own: set the extra charge on those in the variations list, as you would for any dearer option. The **Note shown with it** box is for anything else the customer ought to know - "adds 5 working days" is the obvious one - and appears beside the price in the panel.
+**Custom RAL** is a value like any other, so it gets variations of its own: set the extra charge on those in the variations list, as you would for any dearer option. The **Note shown with it** box is for anything else the customer ought to know - "adds 5 working days" is the obvious one - and appears as a small line under the panel's heading. Leave it empty and the panel shows no line at all.
 
 #### When the colour is optional
 
 Some products come in a standard finish unless someone asks for paint. Tick **Optional** on the RAL option and a "No RAL colour" value is added. The product page then shows a single **Choose a RAL colour** tick box: left alone, the customer gets the *No RAL colour* variations (price those as the standard finish); ticked, the suggested colours and Custom RAL appear and one has to be chosen before it can go in the basket. Unticking it again puts things back as they were.
 
-Screen colours are an approximation - RAL publishes no official screen values and no monitor is a paint chip - and the product page says as much under the chart.
+Screen colours are an approximation - RAL publishes no official screen values and no monitor is a paint chip. The panel no longer prints a warning to that effect, so if the exact shade matters to your customers, the note above is the place to offer painted samples.
 
 ### Image swatches
 
