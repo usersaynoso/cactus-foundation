@@ -322,6 +322,10 @@ The phone goes halfway through a reply, and until now that cost you the reply. N
 
 **Drafts is a tab of its own**, because it is not one address - it is everything you have half-written, across every address you write from. The number beside it is how many of yours are waiting. A message you have set to go out at a particular time is not one of them: it moves next door to **Scheduled** (see [Sending it later](#sending-it-later)), and comes back here if its timer is cancelled or its send is refused.
 
+**A reply is listed under the subject it will go out with.** Unless you change the subject line, a reply borrows the subject of the email it answers - **Re: Pro forma invoice**, say - and that is what its row in Drafts and Scheduled now says, rather than "(no subject)". Change the subject in the box and the row says that instead.
+
+**Opening one takes you straight to it.** Click a draft or scheduled reply, or open a conversation that has one of yours on it, and the page lands on the writing box with your reply in it, not at the top of the conversation with forty messages to scroll past.
+
 **It is only there while there is something in it.** Nothing half-written, no Drafts row: an empty folder is a place you can only ever go and be disappointed by, and being able to write from an address is not a reason to be shown one. It appears the moment a box puts itself down and goes again once the last one has been sent or thrown away - except while you are standing in it, so emptying the folder does not pull the list out from under you.
 
 **Your drafts are filed under you, not under the mailbox.** A shared mailbox has no Drafts folder. A reply you begin to something in accounts@ lives in **your** Drafts, and - for colleagues who cover your post - in the Drafts folder under your name. Anybody who can open the conversation itself can also see that you have an answer on the go, and read it (see below); nobody but you can change it or send it.
