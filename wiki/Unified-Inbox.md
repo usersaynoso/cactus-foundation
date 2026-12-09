@@ -284,7 +284,7 @@ A small window says it is checking. **If it finds nothing, the email goes straig
 - **Send as written** sends it exactly as you wrote it.
 - **Back to editing** sends nothing and leaves the email exactly as it was.
 
-**It never stops an email going.** If the check fails or takes more than about twenty-five seconds, the window says so in plain words and offers **Send anyway** or **Back to editing**. Nothing you wrote is changed unless you press **Apply and send**.
+**It never stops an email going.** If the check fails or takes more than about twenty-five seconds, the window says so in plain words and offers **Send anyway** or **Back to editing**. Nothing you wrote is changed unless you press **Apply and send**. When the failure is one that may clear up on its own (the AI service busy or down, too slow, the connection dropping, an answer it could not read), the window keeps trying by itself - up to eight tries, waiting 2, 4, 8 and then 15 seconds between them - with **Send anyway** on screen the whole time. If every try fails it stops and offers **Try again**. A refusal that another go would only repeat (signed out, no checker set up) is not retried.
 
 It checks email only, and only what you typed. Internal notes, live chat, texts, WhatsApp, the signature and the earlier messages quoted underneath are never checked.
 
