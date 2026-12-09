@@ -33,9 +33,9 @@ If you cannot be bothered, the file keeps its original name and the world carrie
 
 ---
 
-## Instructions go out with the order
+## Instructions and care guides go out with the order
 
-Mark a file **Instructions** (the menu on its row) and it is attached to the customer's emails at the moment the goods turn up: **Order completed**, **Order delivered**, and **Part of an order delivered** - that last one carrying only the instructions for what was in the parcel, not for the wardrobe still on a van. Everything else stays on the product page.
+Mark a file **Instructions** or **Care & maintenance** (the menu on its row) and it is attached to the customer's emails at the moment the goods turn up: **Order completed**, **Order delivered**, and **Part of an order delivered** - that last one carrying only the files for what was in the parcel, not for the wardrobe still on a van. Instructions are attached first and care guides after, so if the 10 MB ceiling has to leave something off, it is the cleaning advice rather than the bit about which bolt is which. Everything else stays on the product page.
 
 ## Files for some variations only
 

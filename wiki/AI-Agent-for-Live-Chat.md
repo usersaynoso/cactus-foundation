@@ -28,7 +28,9 @@ The **"<name> first"** switch sits beside Live Chat's Online switch, in the admi
 
 ## Fetching a colleague
 
-When a visitor asks for a person, or needs something the assistant cannot do, it says it is fetching a colleague. The chat rises in the list, the bell lights and desktop alerts go off, and the visitor's messages go to you. If nobody replies within the **hand-over wait** (three minutes unless you change it) the assistant comes back, apologises and takes a name and email for a callback. The same happens straight away if everybody goes offline. The chat's header shows how long it has been waiting.
+A visitor who asks to speak to someone about something the assistant can help with ("I'd like to speak to someone about a potential order") gets help first: "Sure, I can help with that. What did you need to know?". The phone assistant does the same before taking a callback.
+
+When a visitor still wants a person after that, says they want a real person, or needs something the assistant cannot do, it says it is fetching a colleague. The chat rises in the list, the bell lights and desktop alerts go off, and the visitor's messages go to you. If nobody replies within the **hand-over wait** (three minutes unless you change it) the assistant comes back, apologises and takes a name and email for a callback. The same happens straight away if everybody goes offline. The chat's header shows how long it has been waiting.
 
 Emails greet the visitor by name only when they have given one; a name is never guessed from an email address. Somebody saying "tell me more" a few times is not a time-waster (only the same message three times in a row within a minute counts), and when the chat already has their email it is never asked for again.
 
