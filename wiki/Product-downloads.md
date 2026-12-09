@@ -33,6 +33,21 @@ If you cannot be bothered, the file keeps its original name and the world carrie
 
 ---
 
+## Instructions go out with the order
+
+Mark a file **Instructions** (the menu on its row) and it is attached to the customer's emails at the moment the goods turn up: **Order completed**, **Order delivered**, and **Part of an order delivered** - that last one carrying only the instructions for what was in the parcel, not for the wardrobe still on a van. Everything else stays on the product page.
+
+## Files for some variations only
+
+The 1800mm desk's instructions are not the 1200mm's. On a product with variations, each file's row has a button saying **All variations**. Press it and tick the variations the file belongs to; there is a search box when the list is long. Leave everything unticked and it is for the whole product, which is what every file was before.
+
+A file meant for some variations:
+
+- is emailed only to customers who bought one of those variations, and
+- still shows on the product page for everyone, with a line underneath saying which variations it is for, so nobody downloads the wrong drawing.
+
+---
+
 ## Who can download them
 
 Anyone. No account, no login, no purchase.
