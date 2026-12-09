@@ -18,7 +18,10 @@ It needs the **Shop** and **Product Attributes** modules installed.
   literally the same picker, so what each service costs and when each one lands
   is answered on the page the shopper is already reading. It carries a heading
   you can rename or empty, and it follows whichever basket picker style is set in
-  Delivery settings. A link that names a service (the `delivery-service` part
+  Delivery settings. It steps aside on a product that has sold out and cannot be
+  ordered - or, on a product with variations, once the shopper picks a sold-out
+  choice - because offering delivery prices for something nobody can buy is a
+  strange sales technique. A product taking backorders or pre-orders keeps it. A link that names a service (the `delivery-service` part
   of a product link, as the chat assistant's product cards and emailed notes
   write it) opens the page with that service already picked, if the product
   offers it. A service the shopper changes here is written into the address
