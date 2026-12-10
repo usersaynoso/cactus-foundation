@@ -3,7 +3,7 @@
     {
       "name": "shop",
       "repoUrl": "https://github.com/cactus-foundation-modules/shop",
-      "version": "v0.1.577"
+      "version": "v0.1.585"
     },
     {
       "name": "address-lookup-for-shop",
@@ -13,7 +13,7 @@
     {
       "name": "shop-variations",
       "repoUrl": "https://github.com/cactus-foundation-modules/shop-variations",
-      "version": "v0.1.219"
+      "version": "v0.1.223"
     },
     {
       "name": "product-addons-for-shop",
@@ -38,17 +38,17 @@
     {
       "name": "stock-import-for-shop",
       "repoUrl": "https://github.com/cactus-foundation-modules/stock-import-for-shop",
-      "version": "v0.1.5"
+      "version": "v0.1.6"
     },
     {
       "name": "product-3d-views-for-shop",
       "repoUrl": "https://github.com/cactus-foundation-modules/product-3d-views-for-shop",
-      "version": "v0.1.132"
+      "version": "v0.1.133"
     },
     {
       "name": "product-downloads-for-shop",
       "repoUrl": "https://github.com/cactus-foundation-modules/product-downloads-for-shop",
-      "version": "v0.1.12"
+      "version": "v0.1.13"
     },
     {
       "name": "filters-for-shop",
@@ -83,7 +83,7 @@
     {
       "name": "advanced-shipping-for-shop",
       "repoUrl": "https://github.com/cactus-foundation-modules/advanced-shipping-for-shop",
-      "version": "v0.1.69"
+      "version": "v0.1.70"
     },
     {
       "name": "quote-for-shop",
@@ -178,7 +178,7 @@
     {
       "name": "unified-inbox",
       "repoUrl": "https://github.com/cactus-foundation-modules/unified-inbox",
-      "version": "v0.1.167"
+      "version": "v0.1.170"
     },
     {
       "name": "ai",
@@ -198,7 +198,7 @@
     {
       "name": "ai-call-answering",
       "repoUrl": "https://github.com/cactus-foundation-modules/AI-Call-Answering",
-      "version": "v0.1.39"
+      "version": "v0.1.41"
     },
     {
       "name": "analytics",
@@ -208,7 +208,7 @@
     {
       "name": "ai-agent-for-live-chat",
       "repoUrl": "https://github.com/cactus-foundation-modules/AI-Agent-for-Live-Chat",
-      "version": "v0.1.15"
+      "version": "v0.1.17"
     }
   ]
 }
