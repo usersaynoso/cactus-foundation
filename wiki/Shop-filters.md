@@ -257,6 +257,16 @@ cul-de-sac.
 colour to the Colour group next month and every page built on Colour picks it up with
 no revisiting.
 
+**The category page points at it.** A shopper on Office Chairs who ticks Black is looking
+at exactly what Black Office Chairs shows. Search engines are told so: that filtered
+category page names the collection as its main page, so the two are not treated as
+rival copies of one list. It has to be an exact match - Black plus a price band, or Grey
+when the collection is Grey Fabric, is a different list and the category page carries on
+as before. Only published collections built on that category count; drafts and pages
+you have hidden from search engines never do. The page number, sort order and tracking
+tags in an address make no difference to the match. A collection page keeps naming
+itself whatever is ticked on it.
+
 ### How the pages look
 
 All filter collection pages share one design, so you build forty of them without
@@ -307,6 +317,10 @@ Under **Settings > Shop > Filters**:
   offers a tick that would bring back nothing.
 - **Show the matching variation's photo on product cards** (on by default).
 - **Open products with the filtered options already chosen** (on by default).
+- **Send shoppers to the matching collection page** (off by default). With it on, a
+  category filtered to exactly what a published collection shows takes the shopper
+  there, keeping their page and sort order. Off, they stay put and only search engines
+  are told which page is the main one.
 
 ## How the matching works (for the curious)
 
