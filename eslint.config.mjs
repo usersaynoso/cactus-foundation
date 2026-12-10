@@ -3,6 +3,9 @@ import coreWebVitals from 'eslint-config-next/core-web-vitals'
 /** @type {import('eslint').Linter.Config[]} */
 const config = [
   ...coreWebVitals,
+  // Written for the Pages Router. From Next 16.5 it also fires on plain anchors
+  // that are meant to do a full page load (basket, sign in, file downloads).
+  { rules: { '@next/next/no-html-link-for-pages': 'off' } },
   {
     ignores: [
       'lib/modules/**',
