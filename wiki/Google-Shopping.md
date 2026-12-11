@@ -419,6 +419,8 @@ The first of those is not a tidy-up, it is the safety net. Plenty of things chan
 
 **Send what is waiting** on the panel does the same thing immediately, for when you cannot wait.
 
+Each hourly run keeps an eye on the clock. The site's timer gives every job under a minute, so the run stops starting new sends at about the thirty-second mark and stops checking with Google at about forty, and anything it did not reach is simply first in line next time. Nothing is lost by stopping early; a job that overran used to be reported as failed on Settings > Schedules even though everything it sent had arrived. If you have set this job to run less often than hourly there, a large backlog takes correspondingly longer to work through.
+
 ### Checking Google actually took it
 
 Merchant Center saying "received" is not the same as a shopper seeing the new price, so every hour Cactus picks a handful of products - twenty by default - and asks Google what it is actually showing for them. Anything that disagrees is listed on the panel with both figures side by side, yours and Google's. Nothing is sent again until the product itself changes, and the check comes back to it as it works its way round the shop.
