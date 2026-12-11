@@ -872,6 +872,8 @@ Search covers subjects, senders and the text of messages, and it only ever searc
 
 It is forgiving. Half a word will do - **invoi** finds invoice - and so will a word spelt wrong: **recieve** finds receive, by swapping a word your mail never contains for the few closest words it does. A word that is spelt right is taken as meant, so **order** does not start finding border. Numbers and references are never guessed at - **PO-00025** finds PO-00025 and not its neighbour - though any part of a conversation's subject counts, so **0025** finds it too. Put a phrase in quotes, a minus before a word or OR between two, and the search goes back to being exact.
 
+An address, or any piece of one, finds every conversation it is on - who it came from, who it went to and who was copied in. Type a whole address, half of one (**sam@**) or just the company's domain (**acme.co.uk**, **@acme.co.uk**) and you get everything with anybody at that firm, including mail they were only ever sent and never answered.
+
 ### Moving a conversation to another mailbox
 
 Mail turns up at the wrong address all the time - a delivery question sent to sales@, an invoice query sent to whoever answered last. **Drag the conversation from the list and drop it on the mailbox it belongs in.** The mailbox lights up as you hover over it; the one it is already in does not, and will not take the drop.
