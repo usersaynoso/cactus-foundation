@@ -874,6 +874,12 @@ It is forgiving. Half a word will do - **invoi** finds invoice - and so will a w
 
 An address, or any piece of one, finds every conversation it is on - who it came from, who it went to and who was copied in. Type a whole address, half of one (**sam@**) or just the company's domain (**acme.co.uk**, **@acme.co.uk**) and you get everything with anybody at that firm, including mail they were only ever sent and never answered.
 
+A company's bare name works too. **acme** finds every conversation with anybody whose address is @acme.co.uk, or whose contact card says they work there, even if nobody ever typed the word in a message. A person's name finds the conversations linked to their contact, so **garnett** turns up the quote you sent Kerry Garnett that she never answered. Your own addresses are left out of this, or searching for **hello** would find everything ever sent to hello@.
+
+Each word can be found in a different place, so **acme pricing** finds the conversation with Acme where pricing came up, even if Acme is only in the address.
+
+A phone number finds its calls, texts and chats however you type it: **07700 900123**, **+44 7700 900123** and the last six digits all find the same conversations, along with any where that number is on the contact's card.
+
 ### Moving a conversation to another mailbox
 
 Mail turns up at the wrong address all the time - a delivery question sent to sales@, an invoice query sent to whoever answered last. **Drag the conversation from the list and drop it on the mailbox it belongs in.** The mailbox lights up as you hover over it; the one it is already in does not, and will not take the drop.
