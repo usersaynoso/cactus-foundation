@@ -12,10 +12,39 @@ import { optimiseModelBytes } from '@/lib/media/model-optimise'
 // An oversized, incompressible texture. Noise rather than a flat fill on purpose:
 // a solid colour compresses to almost nothing at any size, so a resize pass would
 // look like it had done its job whether it ran or not.
+// Cached by size and seed: the textured and the Draco fixtures use the same two
+// maps, and each one is seconds of PNG encoding.
+const noiseCache = new Map<string, Promise<Buffer>>()
 function noise(size: number, seed: number): Promise<Buffer> {
+  const key = `${size}:${seed}`
+  const hit = noiseCache.get(key)
+  if (hit) return hit
   const px = Buffer.alloc(size * size * 3)
   for (let i = 0; i < px.length; i++) px[i] = Math.floor(Math.sin(i * seed) * 127 + 128) & 0xff
-  return sharp(px, { raw: { width: size, height: size, channels: 3 } }).png().toBuffer()
+  const built = sharp(px, { raw: { width: size, height: size, channels: 3 } }).png().toBuffer()
+  noiseCache.set(key, built)
+  return built
+}
+
+// The edge the oversized fixture textures are built at. It only has to clear the
+// optimiser's 2048 cap by enough that the resized WebP still beats the noise PNG;
+// at 2560 it does not, and the optimiser rightly answers "Already as small as it
+// gets". 4096 (what an Impulse desk ships with) made every texture test cost ~50s
+// of encoding, which pushed the file past its timeouts whenever the full suite
+// ran its workers in parallel on a busy machine.
+const OVERSIZED = 3072
+
+// The ceiling for the tests that run a full texture optimise. Typically 10-60s
+// on this suite's hardware, but the work is CPU-bound sharp and WebP encoding, so
+// a machine busy with renders or other test workers can stretch it well past
+// the 120s the rest of the file uses. A real hang still fails, just later.
+const HEAVY = 300_000
+
+// Fixtures are pure functions of their seeds, so each is built once per file and
+// shared. Building the textured model fresh in five tests was most of the run.
+function once<T>(build: () => Promise<T>): () => Promise<T> {
+  let cached: Promise<T> | null = null
+  return () => (cached ??= build())
 }
 
 // Build a GLB with something for every pass to do: duplicated vertices for weld,
@@ -46,8 +75,8 @@ async function buildTestModel(): Promise<Buffer> {
   const pos = doc.createAccessor().setType('VEC3').setArray(new Float32Array(positions)).setBuffer(buffer)
   const uv = doc.createAccessor().setType('VEC2').setArray(new Float32Array(uvs)).setBuffer(buffer)
 
-  const base = doc.createTexture('base').setMimeType('image/png').setImage(await noise(4096, 0.7))
-  const normal = doc.createTexture('normal').setMimeType('image/png').setImage(await noise(4096, 1.3))
+  const base = doc.createTexture('base').setMimeType('image/png').setImage(await noise(OVERSIZED, 0.7))
+  const normal = doc.createTexture('normal').setMimeType('image/png').setImage(await noise(OVERSIZED, 1.3))
 
   const material = doc.createMaterial('body').setBaseColorTexture(base).setNormalTexture(normal)
   const prim = doc.createPrimitive().setAttribute('POSITION', pos).setAttribute('TEXCOORD_0', uv).setMaterial(material)
@@ -178,11 +207,11 @@ async function buildDracoModel(): Promise<Buffer> {
   // balance between them is the whole verdict. Draco packs vertices tighter than
   // meshopt does - that is the trade it makes, paid for with browser time - so a
   // geometry-only Draco file comes back "already as small as it gets" and proves
-  // nothing about the passes. Give it the 4096px maps an Impulse desk actually
-  // ships with and the texture passes carry the saving, which is what happens on
-  // the real files too.
-  const base = doc.createTexture('base').setMimeType('image/png').setImage(await noise(4096, 0.7))
-  const normal = doc.createTexture('normal').setMimeType('image/png').setImage(await noise(4096, 1.3))
+  // nothing about the passes. Give it oversized maps, as an Impulse desk ships
+  // with (4096 there, OVERSIZED here for speed), and the texture passes carry the
+  // saving, which is what happens on the real files too.
+  const base = doc.createTexture('base').setMimeType('image/png').setImage(await noise(OVERSIZED, 0.7))
+  const normal = doc.createTexture('normal').setMimeType('image/png').setImage(await noise(OVERSIZED, 1.3))
 
   // Named, and asserted on below: the material name is the configurator's paint
   // slot, and a decompress-recompress round trip is exactly where one could go.
@@ -214,6 +243,12 @@ async function buildDracoModel(): Promise<Buffer> {
   return Buffer.from(await io.writeBinary(doc))
 }
 
+const testModel = once(buildTestModel)
+const dracoModel = once(buildDracoModel)
+// optimiseModelBytes is deterministic, and four tests only inspect what it made of
+// the textured model, so they share one run rather than paying for four.
+const optimisedTestModel = once(async () => optimiseModelBytes(await testModel(), 'model/gltf-binary'))
+
 describe('optimiseModelBytes', () => {
   it('refuses anything that is not a GLB, without throwing', async () => {
     for (const type of ['model/gltf+json', 'model/obj', 'model/x-fbx', 'model/x-3ds']) {
@@ -224,8 +259,8 @@ describe('optimiseModelBytes', () => {
   })
 
   it('makes a GLB substantially smaller', async () => {
-    const input = await buildTestModel()
-    const result = await optimiseModelBytes(input, 'model/gltf-binary')
+    const input = await testModel()
+    const result = await optimisedTestModel()
 
     expect(result.optimised).toBe(true)
     if (!result.optimised) return
@@ -233,11 +268,10 @@ describe('optimiseModelBytes', () => {
     expect(result.before).toBe(input.length)
     expect(result.after).toBe(result.bytes.length)
     expect(result.after).toBeLessThan(result.before)
-  }, 120_000)
+  }, HEAVY)
 
   it('keeps the material name, its texture slots and its geometry', async () => {
-    const input = await buildTestModel()
-    const result = await optimiseModelBytes(input, 'model/gltf-binary')
+    const result = await optimisedTestModel()
     expect(result.optimised).toBe(true)
     if (!result.optimised) return
 
@@ -268,7 +302,7 @@ describe('optimiseModelBytes', () => {
     expect(prim).toBeDefined()
     expect(prim?.getAttribute('POSITION')?.getCount()).toBeGreaterThan(0)
     expect(prim?.getAttribute('TEXCOORD_0')).not.toBeNull()
-  }, 120_000)
+  }, HEAVY)
 
   it('keeps the UVs of a material that has no texture yet', async () => {
     // The one that got away. prune() removes "UVs without an assigned texture" by
@@ -332,8 +366,7 @@ describe('optimiseModelBytes', () => {
   }, 120_000)
 
   it('caps texture size at 2048 and re-encodes to WebP', async () => {
-    const input = await buildTestModel()
-    const result = await optimiseModelBytes(input, 'model/gltf-binary')
+    const result = await optimisedTestModel()
     expect(result.optimised).toBe(true)
     if (!result.optimised) return
 
@@ -352,7 +385,7 @@ describe('optimiseModelBytes', () => {
       if (!size) continue
       expect(Math.max(size[0], size[1])).toBeLessThanOrEqual(2048)
     }
-  }, 120_000)
+  }, HEAVY)
 
   it('optimises a Draco-compressed GLB rather than failing to write it back', async () => {
     // The optimiser registers a Draco decoder and no Draco encoder, on purpose -
@@ -365,7 +398,7 @@ describe('optimiseModelBytes', () => {
     // Silent to the admin on upload (auto-optimise logs and moves on, leaving the
     // file at full weight) and a 500 from the library's ⚡ button. The files most
     // worth compressing were the ones that could not be.
-    const input = await buildDracoModel()
+    const input = await dracoModel()
 
     // The fixture is worth nothing if it is not actually compressed, and a
     // silently-uncompressed one would pass everything below while testing nothing.
@@ -403,11 +436,10 @@ describe('optimiseModelBytes', () => {
     expect(prim?.getMaterial()?.getName()).toBe('Seat Fabric')
     expect(prim?.getAttribute('POSITION')?.getCount()).toBeGreaterThan(0)
     expect(prim?.getAttribute('TEXCOORD_0')?.getCount()).toBeGreaterThan(0)
-  }, 120_000)
+  }, HEAVY)
 
   it('reports a model it cannot improve rather than growing it', async () => {
-    const input = await buildTestModel()
-    const first = await optimiseModelBytes(input, 'model/gltf-binary')
+    const first = await optimisedTestModel()
     expect(first.optimised).toBe(true)
     if (!first.optimised) return
 
@@ -419,5 +451,5 @@ describe('optimiseModelBytes', () => {
     } else {
       expect(second.reason).toBe('Already as small as it gets')
     }
-  }, 180_000)
+  }, HEAVY)
 })
