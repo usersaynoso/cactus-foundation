@@ -1479,7 +1479,7 @@ A conversation can be about another conversation. You write to a supplier for a 
 
 Attaching one puts it on **both** context lines, this one and the other's, so whoever opens either finds its partner. Each opens in a new tab, like every other piece of context.
 
-**"Looks related".** When the inbox is nearly certain two conversations are about the same thing - they share a run of identifying words, the customer's name and postcode and the product, not merely the same town - a bar appears under the conversation's header saying so, with the other conversation named and a link to read it. **Attach as context** puts it on the line; **Ignore** makes the bar go away, and it is remembered on both conversations, so neither offers the other again. It offers one conversation at most, and only when it is that sure: a bar that is usually right is a bar people learn to ignore.
+**"Looks related".** When the inbox is nearly certain two conversations are about the same thing - they share a run of identifying words, the customer's name and postcode and the product, not merely the same town - a bar appears under the conversation's header saying so, with the other conversation named and a link to read it. **Attach as context** puts it on the line; **Ignore** makes the bar go away for good on that conversation: it is remembered on both conversations, and neither offers anything again - not even the next-closest match, which is usually a lookalike of the one just turned down. **Add context** still finds every conversation, ignored ones included. It offers one conversation at most, and only when it is that sure: a bar that is usually right is a bar people learn to ignore.
 
 ### "Existing customer"
 
