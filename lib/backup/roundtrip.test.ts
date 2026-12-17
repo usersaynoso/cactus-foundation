@@ -526,7 +526,25 @@ describe.skipIf(!shouldRun)('backup round-trip against a real database', () => {
   }, 600_000)
 
   it('dumps, restores, and lands on a byte-identical database', async () => {
-    backupSql = await buildBackupSql(srcDb, SCHEMA_SQL, new Date().toISOString())
+    // The dump's own 58s ceiling is for the server, where it sits beside its
+    // database. Here it runs on a developer's machine, one round trip through
+    // the SSH tunnel per query, and at ~40ms a trip a full module set lands
+    // right on that line - Prisma closes the snapshot mid-read and the gate
+    // goes red for distance rather than for anything about the SQL. What is
+    // under test is that the dump is right, not that it is quick, so the
+    // snapshot gets the time the distance costs - the same allowance the
+    // schema build above has for the same reason.
+    const distantSrc = new Proxy(srcDb, {
+      get(target, prop, receiver) {
+        if (prop === '$transaction') {
+          return (fn: Parameters<typeof target.$transaction>[0], options?: { timeout?: number }) =>
+            (target.$transaction as (f: unknown, o: unknown) => Promise<unknown>)(fn, { ...options, timeout: 300_000 })
+        }
+        const value: unknown = Reflect.get(target, prop, receiver)
+        return typeof value === 'function' ? (value as (...args: unknown[]) => unknown).bind(target) : value
+      },
+    })
+    backupSql = await buildBackupSql(distantSrc, SCHEMA_SQL, new Date().toISOString())
     expect(backupSql).toContain('INSERT INTO "InfoPage"')
     // The heart of it: a jsonb array must be written as a JSON literal - `'[{...}]'` -
     // and never as a SQL array of JSON strings, which is what the bug produced:
