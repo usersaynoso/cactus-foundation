@@ -28,6 +28,7 @@ describe('a build', () => {
     expect(readlinkSync(ctx.paths.slot('a'))).toBe(b.releaseDir)
     expect(systemctl(ctx)).toEqual(['restart cactus-shop-a.service', 'enable cactus-shop-a.service'])
     expect(readFileSync(ctx.paths.caddyFile, 'utf8')).toContain('reverse_proxy localhost:3100')
+    expect(readFileSync(ctx.paths.caddyFile, 'utf8')).toContain('handle /fit=scale-down/* {')
   })
 
   it('runs the steps as the site user under the build limits', async () => {

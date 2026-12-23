@@ -9,6 +9,7 @@
 //   - /_next/static/*, from a directory holding every kept release's files. A page
 //     Cloudflare cached from the previous build still asks for that build's scripts,
 //     and they are still there;
+//   - /fit=scale-down/*, a mangled address no page links to (see junkImages below);
 //   - while no release is live yet, a plain 503, rather than a proxy error.
 
 import type { HostConfig } from './config.ts'
@@ -48,6 +49,17 @@ function accessLog(siteId: string): string[] {
     '\t\tformat json',
     '\t}',
   ]
+}
+
+/**
+ * Scrapers that split an image `srcset` on every comma cut Cloudflare's resize address
+ * (`/cdn-cgi/image/width=640,quality=80,format=auto,fit=scale-down/<image>`) into pieces
+ * and ask the site for the last one. Passed on, each renders the whole "not found" page;
+ * at 10,000 an hour that was nearly half of one site's traffic. Answered here in a few
+ * bytes instead, and cacheable so Cloudflare can answer repeats itself.
+ */
+function junkImages(): string[] {
+  return ['\thandle /fit=scale-down/* {', '\t\theader Cache-Control "public, max-age=86400"', '\t\trespond 404', '\t}']
 }
 
 /**
@@ -102,6 +114,7 @@ export function siteCaddyFile(config: HostConfig, site: SiteRecord, paths: SiteP
     ...accessLog(site.id),
     `\troot * ${paths.static}`,
     ...proof,
+    ...junkImages(),
     '\t@static {',
     '\t\tpath /_next/static/*',
     '\t\tfile',

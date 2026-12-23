@@ -3,7 +3,7 @@
     {
       "name": "shop",
       "repoUrl": "https://github.com/cactus-foundation-modules/shop",
-      "version": "v0.1.595"
+      "version": "v0.1.596"
     },
     {
       "name": "address-lookup-for-shop",
@@ -173,7 +173,7 @@
     {
       "name": "purchase-orders",
       "repoUrl": "https://github.com/cactus-foundation-modules/purchase-orders",
-      "version": "v0.1.75"
+      "version": "v0.1.76"
     },
     {
       "name": "unified-inbox",
@@ -198,7 +198,7 @@
     {
       "name": "ai-call-answering",
       "repoUrl": "https://github.com/cactus-foundation-modules/AI-Call-Answering",
-      "version": "v0.1.41"
+      "version": "v0.1.43"
     },
     {
       "name": "analytics",
@@ -208,7 +208,7 @@
     {
       "name": "ai-agent-for-live-chat",
       "repoUrl": "https://github.com/cactus-foundation-modules/AI-Agent-for-Live-Chat",
-      "version": "v0.1.17"
+      "version": "v0.1.19"
     }
   ]
 }

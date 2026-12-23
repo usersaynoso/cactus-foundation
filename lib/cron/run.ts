@@ -47,6 +47,11 @@ export async function describeFailure(res: Response): Promise<string> {
   }
 }
 
+/** How long the caller will wait, in milliseconds, sent with every job. A job late in a
+ *  tick gets only what the ones before it left, so a job that works to a fixed budget
+ *  can be cut off halfway through; one that reads this can stop and save in time. */
+export const CRON_BUDGET_HEADER = 'x-cactus-cron-budget-ms'
+
 export interface CronCallResult {
   status: 'ran' | 'failed'
   detail?: string
@@ -62,7 +67,10 @@ export async function callCronJob(
 ): Promise<CronCallResult> {
   try {
     const res = await fetch(`${options.siteUrl}${path}`, {
-      headers: { Authorization: `Bearer ${options.secret}` },
+      headers: {
+        Authorization: `Bearer ${options.secret}`,
+        [CRON_BUDGET_HEADER]: String(options.timeoutMs),
+      },
       signal: AbortSignal.timeout(options.timeoutMs),
       cache: 'no-store',
     })

@@ -101,6 +101,11 @@ export type ExtendedPrismaClient = ReturnType<typeof createPrismaClient>
 // Anything taking a transaction as a parameter should be typed with this.
 export type PrismaTransactionClient = Omit<ExtendedPrismaClient, ITXClientDenyList>
 
+// Kept on globalThis in production too, not only to survive dev reloads. Next compiles
+// this file into several server bundles (route handlers, page renders, proxy.ts), and
+// each bundle runs its own copy of the module. Left per-copy, one site process opened
+// three or four pools, so a connection_limit of 20 on the URL really meant 60-odd and
+// the sites on one server between them used up Postgres's connections.
 export const prisma = globalForPrisma.prisma ?? createPrismaClient()
 
-if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma
+globalForPrisma.prisma = prisma

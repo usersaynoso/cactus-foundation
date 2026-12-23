@@ -1630,6 +1630,8 @@ Declarations are capped at an hour. A number that is not a positive one is ignor
 
 Note that module route files **cannot** export their own `maxDuration` - the generated router imports every route file as a plain object of HTTP-method handlers, and a `maxDuration` export breaks that structural type. The shared dispatcher at `app/api/m/[module]/[...path]/route.ts` sets one `maxDuration` (currently 60s) for every module route instead.
 
+**Long jobs: read how long you have.** Every job due on the same tick shares one minute, so a job behind a slow one gets less. The dispatcher sends what is left, in milliseconds, as `x-cactus-cron-budget-ms`, and cuts the job off (recording it as failed) when that runs out. A job that works through a list should stop and save comfortably before then and carry on at its next tick.
+
 **Catch your own errors and say what went wrong.** An uncaught throw in a route handler is masked by the framework into a bare "Internal Server Error", so all the cron dispatcher can record is `HTTP 500` and all the owner sees on **Settings → General → Schedules** is that the job did not finish. Wrap the work and answer with the message instead - it is the difference between a job somebody can fix and one nobody can:
 
 ```ts
