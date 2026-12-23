@@ -1,4 +1,6 @@
+import http from 'node:http'
 import { getSiteUrlOrNull } from '@/lib/config/env'
+import { detectHostingProvider } from '@/lib/hosting/provider'
 
 // Calling one scheduled job and saying honestly what came back.
 //
@@ -57,6 +59,50 @@ export interface CronCallResult {
   detail?: string
 }
 
+// On a server under cactus-host the job is in this very process, so it is asked for on
+// this site's own port. By the public address the call went out to the CDN and back in
+// again, and a moment's trouble between the two failed a job on a site that was fine
+// (HTTP 522). It also puts no CDN time limit on a long job.
+function ownPort(): number | null {
+  if (detectHostingProvider() !== 'server') return null
+  const port = Number(process.env.PORT)
+  return Number.isInteger(port) && port > 0 ? port : null
+}
+
+// node:http rather than fetch: fetch drops the Host header, and the proxy's gates and
+// any address a job builds depend on it. Redirects are not followed, so one is reported
+// as the failure it would be. The signal covers the body as well as the headers.
+function requestOwnPort(port: number, siteUrl: string, path: string, headers: Record<string, string>, signal: AbortSignal): Promise<Response> {
+  const { host } = new URL(siteUrl)
+  return new Promise((resolve, reject) => {
+    const req = http.request(
+      // `localhost` is what cactus-host binds a site to. No agent: a kept-alive
+      // connection could be one the server is closing just as the job is sent.
+      {
+        host: 'localhost',
+        port,
+        path,
+        agent: false,
+        signal,
+        headers: { ...headers, host, 'x-forwarded-host': host, 'x-forwarded-proto': 'https' },
+      },
+      (res) => {
+        const status = res.statusCode ?? 500
+        const chunks: Buffer[] = []
+        res.on('data', (chunk: Buffer) => {
+          // Only a failure's answer is ever read.
+          if (status >= 300) chunks.push(chunk)
+        })
+        res.on('end', () => resolve(new Response(chunks.length > 0 ? Buffer.concat(chunks) : null, { status })))
+        res.on('error', reject)
+      },
+    )
+    // node:http reports a timed-out signal as a bare "The operation was aborted".
+    req.on('error', (err) => reject(signal.aborted && signal.reason instanceof Error ? signal.reason : err))
+    req.end()
+  })
+}
+
 /** Call one job on this site, with the same bearer token Vercel's own cron
  *  requests carry, and report what happened. Records nothing: stamping the run
  *  is the caller's business, and both callers stamp it BEFORE this is called so
@@ -66,14 +112,15 @@ export async function callCronJob(
   options: { siteUrl: string; secret: string; timeoutMs: number }
 ): Promise<CronCallResult> {
   try {
-    const res = await fetch(`${options.siteUrl}${path}`, {
-      headers: {
-        Authorization: `Bearer ${options.secret}`,
-        [CRON_BUDGET_HEADER]: String(options.timeoutMs),
-      },
-      signal: AbortSignal.timeout(options.timeoutMs),
-      cache: 'no-store',
-    })
+    const headers = {
+      Authorization: `Bearer ${options.secret}`,
+      [CRON_BUDGET_HEADER]: String(options.timeoutMs),
+    }
+    const signal = AbortSignal.timeout(options.timeoutMs)
+    const port = ownPort()
+    const res = port
+      ? await requestOwnPort(port, options.siteUrl, path, headers, signal)
+      : await fetch(`${options.siteUrl}${path}`, { headers, signal, cache: 'no-store' })
     if (!res.ok) return { status: 'failed', detail: `HTTP ${res.status}${await describeFailure(res)}` }
     // Nothing here reads a successful job's body, and an unread one holds its
     // connection open until the runtime gets round to collecting it.

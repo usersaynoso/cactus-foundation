@@ -1,6 +1,6 @@
 {
   "name": "cactus",
-  "version": "0.5.2000",
+  "version": "0.5.2001",
   "private": true,
   "scripts": {
     "dev": "node scripts/generate-all.mjs && next dev --webpack",
