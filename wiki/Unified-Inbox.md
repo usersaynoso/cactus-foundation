@@ -348,7 +348,9 @@ That is deliberately the only thing on offer. Editing somebody's half-written se
 
 **It looks the way it will arrive.** A colleague's draft is drawn as the email the customer will get, not as plain text: products appear as the cards they go out as, with their picture, options, delivery and price, rather than run together into one line. The same goes for a colleague's unsent reply opened out inside its conversation.
 
-**Sent says who actually pressed it.** The customer sees a message from Sam's address with Sam's signature, exactly as if Sam had sent it - but the entry in **Sent** credits whoever sent it, so there is no mystery afterwards about who let it go. If the draft had a chase on it, the chase is still Sam's: they asked for it.
+**Sent says who actually pressed it.** The customer sees a message from Sam's address with Sam's signature, exactly as if Sam had sent it - but the entry in **Sent** credits whoever sent it, so there is no mystery afterwards about who let it go. The conversation says both: the message is headed **Sam**, whose it is, with *Sent by Priya on Sam's behalf* underneath. (One sent for somebody from a shared address before the inbox started keeping a note of whose it was says *on a colleague's behalf* instead, because it genuinely does not know.) If the draft had a chase on it, the chase is still Sam's: they asked for it.
+
+**"Replied" means it was a reply.** A message you sent is headed *Sam replied* when it went to somebody who had already written in, and *Sam sent this* when it did not - the first email of a conversation, a chaser nobody has answered yet, or a forward to somebody else.
 
 **Opening one shows the message rather than a writing box**: who it is to, what it is about, what is attached, when it is set to go out if it is, and the words. If it is an answer to a conversation, there is a link across to that conversation. At the foot it says whose writing it is, that only they can change it, and - where you may - offers to send it for them.
 
